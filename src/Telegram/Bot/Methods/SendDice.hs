@@ -24,7 +24,7 @@ import Data.Text (Text)
 import Telegram.Bot.Internal.Group.ChecklistTasksAdded (Message)
 import Telegram.Bot.Internal.Group.IntegerOrString (IntegerOrString)
 import Telegram.Bot.Internal.Group.ReplyMarkup (ReplyMarkup)
-import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters)
+import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters, planReplyParameters)
 import Telegram.Bot.Internal.Group.SuggestedPostParameters (SuggestedPostParameters)
 import Telegram.Bot.Support (Method (..), encodeJson, planRequestBody, planned, plannedMaybe)
 
@@ -43,7 +43,7 @@ data SendDice = MkSendDice
     -- Wire key: @business_connection_id@.
     -- Omitted from an encoded request when it is @Nothing@.
     business_connection_id :: Maybe Text
-  , -- | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format \@username
+  , -- | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format \@username
     --
     -- Wire key: @chat_id@.
     chat_id :: IntegerOrString
@@ -156,7 +156,7 @@ instance Method SendDice where
           , plannedMaybe "allow_paid_broadcast" x.allow_paid_broadcast encodeJson
           , plannedMaybe "message_effect_id" x.message_effect_id encodeJson
           , plannedMaybe "suggested_post_parameters" x.suggested_post_parameters encodeJson
-          , plannedMaybe "reply_parameters" x.reply_parameters encodeJson
+          , plannedMaybe "reply_parameters" x.reply_parameters planReplyParameters
           , plannedMaybe "reply_markup" x.reply_markup encodeJson
           ]
       )

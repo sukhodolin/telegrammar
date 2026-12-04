@@ -18,7 +18,7 @@ import Network.HTTP.Client qualified as HTTP
 import Network.HTTP.Client.TLS (newTlsManager)
 import System.Environment (getEnv)
 import Telegram.Bot.Methods.GetUpdates qualified as GetUpdates
-import Telegram.Bot.Methods.SendMessage (mkSendMessage)
+import Telegram.Bot.Methods.SendMessage qualified as SendMessage
 import Telegram.Bot.Support (Body (..), Method (..), Request (..), compactJson)
 import Telegram.Bot.Types (Chat (..), IntegerOrString (..), Message (..), Update (..), User (..))
 
@@ -35,8 +35,14 @@ poll manager token offset = do
   updates <- call manager token (GetUpdates.mkGetUpdates {GetUpdates.offset = offset, GetUpdates.timeout = Just 25})
   forM_ updates $ \update ->
     forM_ update.message $ \message ->
-      call manager token (mkSendMessage (IntegerOrStringViaInteger message.chat.id) (greeting message))
+      call manager token (replyTo message)
   poll manager token (if null updates then offset else Just (maximum [update.update_id | update <- updates] + 1))
+
+-- | The greeting, sent to the chat the message came from.
+replyTo :: Message -> SendMessage.SendMessage
+replyTo message =
+  (SendMessage.mkSendMessage (greeting message))
+    {SendMessage.chat_id = Just (IntegerOrStringViaInteger message.chat.id)}
 
 -- | The sender's first name, or the chat's id for a message that has no sender.
 greeting :: Message -> Text

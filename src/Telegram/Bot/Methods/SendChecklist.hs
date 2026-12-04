@@ -24,7 +24,7 @@ import Telegram.Bot.Internal.Group.ChecklistTasksAdded (Message)
 import Telegram.Bot.Internal.Group.InlineKeyboardMarkup (InlineKeyboardMarkup)
 import Telegram.Bot.Internal.Group.InputChecklist (InputChecklist, planInputChecklist)
 import Telegram.Bot.Internal.Group.IntegerOrString (IntegerOrString)
-import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters)
+import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters, planReplyParameters)
 import Telegram.Bot.Support (Method (..), encodeJson, planRequestBody, planned, plannedMaybe)
 
 -- | Use this method to send a checklist on behalf of a connected business account. On success, the sent Message is returned.
@@ -121,7 +121,7 @@ instance Method SendChecklist where
           , plannedMaybe "disable_notification" x.disable_notification encodeJson
           , plannedMaybe "protect_content" x.protect_content encodeJson
           , plannedMaybe "message_effect_id" x.message_effect_id encodeJson
-          , plannedMaybe "reply_parameters" x.reply_parameters encodeJson
+          , plannedMaybe "reply_parameters" x.reply_parameters planReplyParameters
           , plannedMaybe "reply_markup" x.reply_markup encodeJson
           ]
       )

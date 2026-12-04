@@ -26,7 +26,7 @@ import Telegram.Bot.Internal.Group.InputPaidMedia (InputPaidMedia, planInputPaid
 import Telegram.Bot.Internal.Group.IntegerOrString (IntegerOrString)
 import Telegram.Bot.Internal.Group.MessageEntity (MessageEntity)
 import Telegram.Bot.Internal.Group.ReplyMarkup (ReplyMarkup)
-import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters)
+import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters, planReplyParameters)
 import Telegram.Bot.Internal.Group.SuggestedPostParameters (SuggestedPostParameters)
 import Telegram.Bot.Support (Method (..), encodeJson, planList, planRequestBody, planned, plannedMaybe, validateArrayCount, withValidation)
 
@@ -45,7 +45,7 @@ data SendPaidMedia = MkSendPaidMedia
     -- Wire key: @business_connection_id@.
     -- Omitted from an encoded request when it is @Nothing@.
     business_connection_id :: Maybe Text
-  , -- | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format \@username. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat\'s balance. Otherwise, they will be credited to the bot\'s balance.
+  , -- | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format \@username. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat\'s balance. Otherwise, they will be credited to the bot\'s balance.
     --
     -- Wire key: @chat_id@.
     chat_id :: IntegerOrString
@@ -197,7 +197,7 @@ instance Method SendPaidMedia where
           , plannedMaybe "protect_content" x.protect_content encodeJson
           , plannedMaybe "allow_paid_broadcast" x.allow_paid_broadcast encodeJson
           , plannedMaybe "suggested_post_parameters" x.suggested_post_parameters encodeJson
-          , plannedMaybe "reply_parameters" x.reply_parameters encodeJson
+          , plannedMaybe "reply_parameters" x.reply_parameters planReplyParameters
           , plannedMaybe "reply_markup" x.reply_markup encodeJson
           ]
       )

@@ -24,7 +24,7 @@ import Data.Text (Text)
 import Telegram.Bot.Internal.Group.ChecklistTasksAdded (Message)
 import Telegram.Bot.Internal.Group.IntegerOrString (IntegerOrString)
 import Telegram.Bot.Internal.Group.MediaGroupItem (MediaGroupItem, memberNameOfMediaGroupItem, planMediaGroupItem)
-import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters)
+import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters, planReplyParameters)
 import Telegram.Bot.Support (Method (..), encodeJson, parseList, planList, planRequestBody, planned, plannedMaybe, validateArrayCount, validateHomogeneousMembers, withValidation)
 
 -- | Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
@@ -42,7 +42,7 @@ data SendMediaGroup = MkSendMediaGroup
     -- Wire key: @business_connection_id@.
     -- Omitted from an encoded request when it is @Nothing@.
     business_connection_id :: Maybe Text
-  , -- | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format \@username
+  , -- | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format \@username
     --
     -- Wire key: @chat_id@.
     chat_id :: IntegerOrString
@@ -140,7 +140,7 @@ instance Method SendMediaGroup where
           , plannedMaybe "protect_content" x.protect_content encodeJson
           , plannedMaybe "allow_paid_broadcast" x.allow_paid_broadcast encodeJson
           , plannedMaybe "message_effect_id" x.message_effect_id encodeJson
-          , plannedMaybe "reply_parameters" x.reply_parameters encodeJson
+          , plannedMaybe "reply_parameters" x.reply_parameters planReplyParameters
           ]
       )
       x.extra

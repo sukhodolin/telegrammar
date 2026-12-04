@@ -24,8 +24,10 @@ import Telegram.Bot.Internal.Group.InputContactMessageContent (InputContactMessa
 import Telegram.Bot.Internal.Group.InputInvoiceMessageContent (InputInvoiceMessageContent, planInputInvoiceMessageContent)
 import Telegram.Bot.Internal.Group.InputLocationMessageContent (InputLocationMessageContent)
 import Telegram.Bot.Internal.Group.InputRichMessageContent (InputRichMessageContent, planInputRichMessageContent)
+import Telegram.Bot.Internal.Group.InputSharedWidgetMessageContent (InputSharedWidgetMessageContent)
 import Telegram.Bot.Internal.Group.InputTextMessageContent (InputTextMessageContent)
 import Telegram.Bot.Internal.Group.InputVenueMessageContent (InputVenueMessageContent)
+import Telegram.Bot.Internal.Group.InputWidgetMessageContent (InputWidgetMessageContent)
 import Telegram.Bot.Support (FieldPlanner, encodeJson, plainValue, planMember)
 
 -- | This object represents the content of a message to be sent as a result of an inline query. Telegram clients currently support the following types:
@@ -35,6 +37,8 @@ import Telegram.Bot.Support (FieldPlanner, encodeJson, plainValue, planMember)
 -- \- InputVenueMessageContent
 -- \- InputContactMessageContent
 -- \- InputInvoiceMessageContent
+-- \- InputWidgetMessageContent
+-- \- InputSharedWidgetMessageContent
 --
 -- Source: <https://core.telegram.org/bots/api#inputmessagecontent>.
 -- Codec directions: planned into checked requests.
@@ -44,8 +48,10 @@ data InputMessageContent
   | InputMessageContentViaInputInvoiceMessageContent InputInvoiceMessageContent
   | InputMessageContentViaInputLocationMessageContent InputLocationMessageContent
   | InputMessageContentViaInputRichMessageContent InputRichMessageContent
+  | InputMessageContentViaInputSharedWidgetMessageContent InputSharedWidgetMessageContent
   | InputMessageContentViaInputTextMessageContent InputTextMessageContent
   | InputMessageContentViaInputVenueMessageContent InputVenueMessageContent
+  | InputMessageContentViaInputWidgetMessageContent InputWidgetMessageContent
   | -- | A value this decoder does not recognize, preserved verbatim so
     -- the raw payload survives the boundary.
     InputMessageContentUnknown Value
@@ -61,6 +67,8 @@ planInputMessageContent = \case
   InputMessageContentViaInputInvoiceMessageContent member_ -> planMember (planInputInvoiceMessageContent member_)
   InputMessageContentViaInputLocationMessageContent member_ -> planMember (encodeJson member_)
   InputMessageContentViaInputRichMessageContent member_ -> planMember (planInputRichMessageContent member_)
+  InputMessageContentViaInputSharedWidgetMessageContent member_ -> planMember (encodeJson member_)
   InputMessageContentViaInputTextMessageContent member_ -> planMember (encodeJson member_)
   InputMessageContentViaInputVenueMessageContent member_ -> planMember (encodeJson member_)
+  InputMessageContentViaInputWidgetMessageContent member_ -> planMember (encodeJson member_)
   InputMessageContentUnknown raw_ -> planMember (plainValue raw_)

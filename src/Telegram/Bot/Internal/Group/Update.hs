@@ -40,7 +40,9 @@ import Telegram.Bot.Internal.Group.PaidMediaPurchased (PaidMediaPurchased)
 import Telegram.Bot.Internal.Group.Poll (Poll)
 import Telegram.Bot.Internal.Group.PollAnswer (PollAnswer)
 import Telegram.Bot.Internal.Group.PreCheckoutQuery (PreCheckoutQuery)
+import Telegram.Bot.Internal.Group.SharedWidgetQuery (SharedWidgetQuery)
 import Telegram.Bot.Internal.Group.ShippingQuery (ShippingQuery)
+import Telegram.Bot.Internal.Group.WidgetQuery (WidgetQuery)
 import Telegram.Bot.Support (jsonField, jsonObject, jsonOptional, optionalWith, parseInt64, requiredWith)
 
 -- | This object represents an incoming update.
@@ -123,6 +125,16 @@ data Update = MkUpdate
     -- Wire key: @callback_query@.
     -- Omitted from an encoded request when it is @Nothing@.
     callback_query :: Maybe CallbackQuery
+  , -- | Optional. New incoming query from a widget in a message sent by the bot or via the bot
+    --
+    -- Wire key: @widget_query@.
+    -- Omitted from an encoded request when it is @Nothing@.
+    widget_query :: Maybe WidgetQuery
+  , -- | Optional. New incoming query from a forwarded message with a shared widget
+    --
+    -- Wire key: @shared_widget_query@.
+    -- Omitted from an encoded request when it is @Nothing@.
+    shared_widget_query :: Maybe SharedWidgetQuery
   , -- | Optional. New incoming shipping query. Only for invoices with flexible price.
     --
     -- Wire key: @shipping_query@.
@@ -213,6 +225,8 @@ mkUpdate arg0 =
     , inline_query = Nothing
     , chosen_inline_result = Nothing
     , callback_query = Nothing
+    , widget_query = Nothing
+    , shared_widget_query = Nothing
     , shipping_query = Nothing
     , pre_checkout_query = Nothing
     , purchased_paid_media = Nothing
@@ -246,19 +260,21 @@ instance FromJSON Update where
       field_12 <- optionalWith obj "inline_query" parseJSON
       field_13 <- optionalWith obj "chosen_inline_result" parseJSON
       field_14 <- optionalWith obj "callback_query" parseJSON
-      field_15 <- optionalWith obj "shipping_query" parseJSON
-      field_16 <- optionalWith obj "pre_checkout_query" parseJSON
-      field_17 <- optionalWith obj "purchased_paid_media" parseJSON
-      field_18 <- optionalWith obj "poll" parseJSON
-      field_19 <- optionalWith obj "poll_answer" parseJSON
-      field_20 <- optionalWith obj "my_chat_member" parseJSON
-      field_21 <- optionalWith obj "chat_member" parseJSON
-      field_22 <- optionalWith obj "chat_join_request" parseJSON
-      field_23 <- optionalWith obj "chat_boost" parseJSON
-      field_24 <- optionalWith obj "removed_chat_boost" parseJSON
-      field_25 <- optionalWith obj "managed_bot" parseJSON
-      field_26 <- optionalWith obj "subscription" parseJSON
-      field_27 <- optionalWith obj "stopped_message_generation" parseJSON
+      field_15 <- optionalWith obj "widget_query" parseJSON
+      field_16 <- optionalWith obj "shared_widget_query" parseJSON
+      field_17 <- optionalWith obj "shipping_query" parseJSON
+      field_18 <- optionalWith obj "pre_checkout_query" parseJSON
+      field_19 <- optionalWith obj "purchased_paid_media" parseJSON
+      field_20 <- optionalWith obj "poll" parseJSON
+      field_21 <- optionalWith obj "poll_answer" parseJSON
+      field_22 <- optionalWith obj "my_chat_member" parseJSON
+      field_23 <- optionalWith obj "chat_member" parseJSON
+      field_24 <- optionalWith obj "chat_join_request" parseJSON
+      field_25 <- optionalWith obj "chat_boost" parseJSON
+      field_26 <- optionalWith obj "removed_chat_boost" parseJSON
+      field_27 <- optionalWith obj "managed_bot" parseJSON
+      field_28 <- optionalWith obj "subscription" parseJSON
+      field_29 <- optionalWith obj "stopped_message_generation" parseJSON
       pure
         MkUpdate
           { update_id = field_0
@@ -276,19 +292,21 @@ instance FromJSON Update where
           , inline_query = field_12
           , chosen_inline_result = field_13
           , callback_query = field_14
-          , shipping_query = field_15
-          , pre_checkout_query = field_16
-          , purchased_paid_media = field_17
-          , poll = field_18
-          , poll_answer = field_19
-          , my_chat_member = field_20
-          , chat_member = field_21
-          , chat_join_request = field_22
-          , chat_boost = field_23
-          , removed_chat_boost = field_24
-          , managed_bot = field_25
-          , subscription = field_26
-          , stopped_message_generation = field_27
+          , widget_query = field_15
+          , shared_widget_query = field_16
+          , shipping_query = field_17
+          , pre_checkout_query = field_18
+          , purchased_paid_media = field_19
+          , poll = field_20
+          , poll_answer = field_21
+          , my_chat_member = field_22
+          , chat_member = field_23
+          , chat_join_request = field_24
+          , chat_boost = field_25
+          , removed_chat_boost = field_26
+          , managed_bot = field_27
+          , subscription = field_28
+          , stopped_message_generation = field_29
           }
 
 instance ToJSON Update where
@@ -310,6 +328,8 @@ instance ToJSON Update where
           , jsonOptional "inline_query" x.inline_query
           , jsonOptional "chosen_inline_result" x.chosen_inline_result
           , jsonOptional "callback_query" x.callback_query
+          , jsonOptional "widget_query" x.widget_query
+          , jsonOptional "shared_widget_query" x.shared_widget_query
           , jsonOptional "shipping_query" x.shipping_query
           , jsonOptional "pre_checkout_query" x.pre_checkout_query
           , jsonOptional "purchased_paid_media" x.purchased_paid_media

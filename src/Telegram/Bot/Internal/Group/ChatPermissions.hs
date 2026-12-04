@@ -67,7 +67,7 @@ data ChatPermissions = MkChatPermissions
     -- Wire key: @can_send_polls@.
     -- Omitted from an encoded request when it is @Nothing@.
     can_send_polls :: Maybe Bool
-  , -- | Optional. True, if the user is allowed to send animations, games, stickers and use inline bots
+  , -- | Optional. True, if the user is allowed to send animations, games, stickers, widgets and use inline bots
     --
     -- Wire key: @can_send_other_messages@.
     -- Omitted from an encoded request when it is @Nothing@.

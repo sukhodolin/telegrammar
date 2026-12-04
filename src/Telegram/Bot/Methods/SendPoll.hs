@@ -27,7 +27,7 @@ import Telegram.Bot.Internal.Group.InputPollOption (InputPollOption, planInputPo
 import Telegram.Bot.Internal.Group.IntegerOrString (IntegerOrString)
 import Telegram.Bot.Internal.Group.MessageEntity (MessageEntity)
 import Telegram.Bot.Internal.Group.ReplyMarkup (ReplyMarkup)
-import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters)
+import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters, planReplyParameters)
 import Telegram.Bot.Support (Method (..), encodeJson, planList, planRequestBody, planned, plannedMaybe, validateArrayCount, withValidation)
 
 -- | Use this method to send a native poll. On success, the sent Message is returned.
@@ -45,7 +45,7 @@ data SendPoll = MkSendPoll
     -- Wire key: @business_connection_id@.
     -- Omitted from an encoded request when it is @Nothing@.
     business_connection_id :: Maybe Text
-  , -- | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format \@username. Polls can\'t be sent to channel direct messages chats.
+  , -- | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format \@username. Polls can\'t be sent to channel direct messages chats.
     --
     -- Wire key: @chat_id@.
     chat_id :: IntegerOrString
@@ -334,7 +334,7 @@ instance Method SendPoll where
           , plannedMaybe "protect_content" x.protect_content encodeJson
           , plannedMaybe "allow_paid_broadcast" x.allow_paid_broadcast encodeJson
           , plannedMaybe "message_effect_id" x.message_effect_id encodeJson
-          , plannedMaybe "reply_parameters" x.reply_parameters encodeJson
+          , plannedMaybe "reply_parameters" x.reply_parameters planReplyParameters
           , plannedMaybe "reply_markup" x.reply_markup encodeJson
           ]
       )

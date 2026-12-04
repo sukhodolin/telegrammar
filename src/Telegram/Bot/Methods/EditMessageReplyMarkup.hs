@@ -41,7 +41,7 @@ data EditMessageReplyMarkup = MkEditMessageReplyMarkup
     -- Wire key: @business_connection_id@.
     -- Omitted from an encoded request when it is @Nothing@.
     business_connection_id :: Maybe Text
-  , -- | Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format \@username.
+  , -- | Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format \@username.
     --
     -- Wire key: @chat_id@.
     -- Omitted from an encoded request when it is @Nothing@.

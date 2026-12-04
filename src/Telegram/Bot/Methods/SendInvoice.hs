@@ -25,7 +25,7 @@ import Telegram.Bot.Internal.Group.ChecklistTasksAdded (Message)
 import Telegram.Bot.Internal.Group.InlineKeyboardMarkup (InlineKeyboardMarkup)
 import Telegram.Bot.Internal.Group.IntegerOrString (IntegerOrString)
 import Telegram.Bot.Internal.Group.LabeledPrice (LabeledPrice)
-import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters)
+import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters, planReplyParameters)
 import Telegram.Bot.Internal.Group.SuggestedPostParameters (SuggestedPostParameters)
 import Telegram.Bot.Support (Method (..), encodeJson, planList, planRequestBody, planned, plannedMaybe, validateArrayCount, withValidation)
 
@@ -39,7 +39,7 @@ import Telegram.Bot.Support (Method (..), encodeJson, planList, planRequestBody,
 -- collision, a refused file source, or a documented local validator fails
 -- before any transport runs.
 data SendInvoice = MkSendInvoice
-  { -- | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format \@username
+  { -- | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format \@username
     --
     -- Wire key: @chat_id@.
     chat_id :: IntegerOrString
@@ -305,7 +305,7 @@ instance Method SendInvoice where
           , plannedMaybe "allow_paid_broadcast" x.allow_paid_broadcast encodeJson
           , plannedMaybe "message_effect_id" x.message_effect_id encodeJson
           , plannedMaybe "suggested_post_parameters" x.suggested_post_parameters encodeJson
-          , plannedMaybe "reply_parameters" x.reply_parameters encodeJson
+          , plannedMaybe "reply_parameters" x.reply_parameters planReplyParameters
           , plannedMaybe "reply_markup" x.reply_markup encodeJson
           ]
       )

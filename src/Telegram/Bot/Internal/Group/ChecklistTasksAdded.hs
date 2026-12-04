@@ -85,6 +85,7 @@ import Telegram.Bot.Internal.Group.MessageEntity (MessageEntity)
 import Telegram.Bot.Internal.Group.MessageOrigin (MessageOrigin)
 import Telegram.Bot.Internal.Group.PaidMediaInfo (PaidMediaInfo)
 import Telegram.Bot.Internal.Group.PaidMessagePriceChanged (PaidMessagePriceChanged)
+import Telegram.Bot.Internal.Group.PaidMessagesWaived (PaidMessagesWaived)
 import Telegram.Bot.Internal.Group.PassportData (PassportData)
 import Telegram.Bot.Internal.Group.PhotoSize (PhotoSize)
 import Telegram.Bot.Internal.Group.Poll (Poll)
@@ -98,6 +99,7 @@ import Telegram.Bot.Internal.Group.SuccessfulPayment (SuccessfulPayment)
 import Telegram.Bot.Internal.Group.SuggestedPostInfo (SuggestedPostInfo)
 import Telegram.Bot.Internal.Group.SuggestedPostPrice (SuggestedPostPrice)
 import Telegram.Bot.Internal.Group.TextQuote (TextQuote)
+import Telegram.Bot.Internal.Group.TonWalletTransfer (TonWalletTransfer)
 import Telegram.Bot.Internal.Group.UniqueGiftInfo (UniqueGiftInfo)
 import Telegram.Bot.Internal.Group.User (User)
 import Telegram.Bot.Internal.Group.UsersShared (UsersShared)
@@ -110,6 +112,7 @@ import Telegram.Bot.Internal.Group.VideoChatStarted (VideoChatStarted)
 import Telegram.Bot.Internal.Group.VideoNote (VideoNote)
 import Telegram.Bot.Internal.Group.Voice (Voice)
 import Telegram.Bot.Internal.Group.WebAppData (WebAppData)
+import Telegram.Bot.Internal.Group.Widget (Widget)
 import Telegram.Bot.Internal.Group.WriteAccessAllowed (WriteAccessAllowed)
 import Telegram.Bot.Support (int64Field, jsonField, jsonFlag, jsonObject, jsonOptional, optionalTrueFlag, optionalWith, parseInt64, parseList, requiredWith)
 
@@ -570,7 +573,12 @@ data Message = MkMessage
     -- Wire key: @voice@.
     -- Omitted from an encoded request when it is @Nothing@.
     voice :: Maybe Voice
-  , -- | Optional. Caption for the animation, audio, document, paid media, photo, video or voice
+  , -- | Optional. Message is an HTML widget, information about the widget
+    --
+    -- Wire key: @widget@.
+    -- Omitted from an encoded request when it is @Nothing@.
+    widget :: Maybe Widget
+  , -- | Optional. Caption for the animation, audio, document, live photo, paid media, photo, video, voice, or widget
     --
     -- Wire key: @caption@.
     -- Omitted from an encoded request when it is @Nothing@.
@@ -580,7 +588,7 @@ data Message = MkMessage
     -- Wire key: @caption_entities@.
     -- Omitted from an encoded request when it is @Nothing@.
     caption_entities :: Maybe [MessageEntity]
-  , -- | Optional. True, if the caption must be shown above the message media
+  , -- | Optional. True, if the caption must be shown above the message media or the widget
     --
     -- Wire key: @show_caption_above_media@.
     -- Omitted from an encoded request when it is @False@.
@@ -855,6 +863,11 @@ data Message = MkMessage
     -- Wire key: @paid_message_price_changed@.
     -- Omitted from an encoded request when it is @Nothing@.
     paid_message_price_changed :: Maybe PaidMessagePriceChanged
+  , -- | Optional. Service message: the sender of the message used a link of the other user, which allows sending messages to the user without paying Telegram Stars
+    --
+    -- Wire key: @paid_messages_waived@.
+    -- Omitted from an encoded request when it is @Nothing@.
+    paid_messages_waived :: Maybe PaidMessagesWaived
   , -- | Optional. Service message: answer option was added to a poll
     --
     -- Wire key: @poll_option_added@.
@@ -890,6 +903,11 @@ data Message = MkMessage
     -- Wire key: @suggested_post_refunded@.
     -- Omitted from an encoded request when it is @Nothing@.
     suggested_post_refunded :: Maybe SuggestedPostRefunded
+  , -- | Optional. Service message: a transfer with a TON wallet
+    --
+    -- Wire key: @ton_wallet_transfer@.
+    -- Omitted from an encoded request when it is @Nothing@.
+    ton_wallet_transfer :: Maybe TonWalletTransfer
   , -- | Optional. Service message: video chat scheduled
     --
     -- Wire key: @video_chat_scheduled@.
@@ -980,6 +998,7 @@ mkMessage arg0 arg1 arg2 =
     , video = Nothing
     , video_note = Nothing
     , voice = Nothing
+    , widget = Nothing
     , caption = Nothing
     , caption_entities = Nothing
     , show_caption_above_media = False
@@ -1037,6 +1056,7 @@ mkMessage arg0 arg1 arg2 =
     , giveaway_completed = Nothing
     , managed_bot_created = Nothing
     , paid_message_price_changed = Nothing
+    , paid_messages_waived = Nothing
     , poll_option_added = Nothing
     , poll_option_deleted = Nothing
     , suggested_post_approved = Nothing
@@ -1044,6 +1064,7 @@ mkMessage arg0 arg1 arg2 =
     , suggested_post_declined = Nothing
     , suggested_post_paid = Nothing
     , suggested_post_refunded = Nothing
+    , ton_wallet_transfer = Nothing
     , video_chat_scheduled = Nothing
     , video_chat_started = Nothing
     , video_chat_ended = Nothing
@@ -1105,76 +1126,79 @@ instance FromJSON Message where
       field_47 <- optionalWith obj "video" parseJSON
       field_48 <- optionalWith obj "video_note" parseJSON
       field_49 <- optionalWith obj "voice" parseJSON
-      field_50 <- optionalWith obj "caption" parseJSON
-      field_51 <- optionalWith obj "caption_entities" (parseList parseJSON)
-      field_52 <- optionalTrueFlag obj "show_caption_above_media"
-      field_53 <- optionalTrueFlag obj "has_media_spoiler"
-      field_54 <- optionalWith obj "checklist" parseJSON
-      field_55 <- optionalWith obj "contact" parseJSON
-      field_56 <- optionalWith obj "dice" parseJSON
-      field_57 <- optionalWith obj "game" parseJSON
-      field_58 <- optionalWith obj "poll" parseJSON
-      field_59 <- optionalWith obj "venue" parseJSON
-      field_60 <- optionalWith obj "location" parseJSON
-      field_61 <- optionalWith obj "new_chat_members" (parseList parseJSON)
-      field_62 <- optionalWith obj "left_chat_member" parseJSON
-      field_63 <- optionalWith obj "chat_owner_left" parseJSON
-      field_64 <- optionalWith obj "chat_owner_changed" parseJSON
-      field_65 <- optionalWith obj "new_chat_title" parseJSON
-      field_66 <- optionalWith obj "new_chat_photo" (parseList parseJSON)
-      field_67 <- optionalTrueFlag obj "delete_chat_photo"
-      field_68 <- optionalTrueFlag obj "group_chat_created"
-      field_69 <- optionalTrueFlag obj "supergroup_chat_created"
-      field_70 <- optionalTrueFlag obj "channel_chat_created"
-      field_71 <- optionalWith obj "message_auto_delete_timer_changed" parseJSON
-      field_72 <- optionalWith obj "migrate_to_chat_id" parseInt64
-      field_73 <- optionalWith obj "migrate_from_chat_id" parseInt64
-      field_74 <- optionalWith obj "pinned_message" parseJSON
-      field_75 <- optionalWith obj "invoice" parseJSON
-      field_76 <- optionalWith obj "successful_payment" parseJSON
-      field_77 <- optionalWith obj "refunded_payment" parseJSON
-      field_78 <- optionalWith obj "users_shared" parseJSON
-      field_79 <- optionalWith obj "chat_shared" parseJSON
-      field_80 <- optionalWith obj "gift" parseJSON
-      field_81 <- optionalWith obj "unique_gift" parseJSON
-      field_82 <- optionalWith obj "gift_upgrade_sent" parseJSON
-      field_83 <- optionalWith obj "connected_website" parseJSON
-      field_84 <- optionalWith obj "write_access_allowed" parseJSON
-      field_85 <- optionalWith obj "passport_data" parseJSON
-      field_86 <- optionalWith obj "proximity_alert_triggered" parseJSON
-      field_87 <- optionalWith obj "boost_added" parseJSON
-      field_88 <- optionalWith obj "chat_background_set" parseJSON
-      field_89 <- optionalWith obj "checklist_tasks_done" parseJSON
-      field_90 <- optionalWith obj "checklist_tasks_added" parseJSON
-      field_91 <- optionalWith obj "community_chat_added" parseJSON
-      field_92 <- optionalWith obj "community_chat_joined" parseJSON
-      field_93 <- optionalWith obj "community_chat_removed" parseJSON
-      field_94 <- optionalWith obj "direct_message_price_changed" parseJSON
-      field_95 <- optionalWith obj "forum_topic_created" parseJSON
-      field_96 <- optionalWith obj "forum_topic_edited" parseJSON
-      field_97 <- optionalWith obj "forum_topic_closed" parseJSON
-      field_98 <- optionalWith obj "forum_topic_reopened" parseJSON
-      field_99 <- optionalWith obj "general_forum_topic_hidden" parseJSON
-      field_100 <- optionalWith obj "general_forum_topic_unhidden" parseJSON
-      field_101 <- optionalWith obj "giveaway_created" parseJSON
-      field_102 <- optionalWith obj "giveaway" parseJSON
-      field_103 <- optionalWith obj "giveaway_winners" parseJSON
-      field_104 <- optionalWith obj "giveaway_completed" parseJSON
-      field_105 <- optionalWith obj "managed_bot_created" parseJSON
-      field_106 <- optionalWith obj "paid_message_price_changed" parseJSON
-      field_107 <- optionalWith obj "poll_option_added" parseJSON
-      field_108 <- optionalWith obj "poll_option_deleted" parseJSON
-      field_109 <- optionalWith obj "suggested_post_approved" parseJSON
-      field_110 <- optionalWith obj "suggested_post_approval_failed" parseJSON
-      field_111 <- optionalWith obj "suggested_post_declined" parseJSON
-      field_112 <- optionalWith obj "suggested_post_paid" parseJSON
-      field_113 <- optionalWith obj "suggested_post_refunded" parseJSON
-      field_114 <- optionalWith obj "video_chat_scheduled" parseJSON
-      field_115 <- optionalWith obj "video_chat_started" parseJSON
-      field_116 <- optionalWith obj "video_chat_ended" parseJSON
-      field_117 <- optionalWith obj "video_chat_participants_invited" parseJSON
-      field_118 <- optionalWith obj "web_app_data" parseJSON
-      field_119 <- optionalWith obj "reply_markup" parseJSON
+      field_50 <- optionalWith obj "widget" parseJSON
+      field_51 <- optionalWith obj "caption" parseJSON
+      field_52 <- optionalWith obj "caption_entities" (parseList parseJSON)
+      field_53 <- optionalTrueFlag obj "show_caption_above_media"
+      field_54 <- optionalTrueFlag obj "has_media_spoiler"
+      field_55 <- optionalWith obj "checklist" parseJSON
+      field_56 <- optionalWith obj "contact" parseJSON
+      field_57 <- optionalWith obj "dice" parseJSON
+      field_58 <- optionalWith obj "game" parseJSON
+      field_59 <- optionalWith obj "poll" parseJSON
+      field_60 <- optionalWith obj "venue" parseJSON
+      field_61 <- optionalWith obj "location" parseJSON
+      field_62 <- optionalWith obj "new_chat_members" (parseList parseJSON)
+      field_63 <- optionalWith obj "left_chat_member" parseJSON
+      field_64 <- optionalWith obj "chat_owner_left" parseJSON
+      field_65 <- optionalWith obj "chat_owner_changed" parseJSON
+      field_66 <- optionalWith obj "new_chat_title" parseJSON
+      field_67 <- optionalWith obj "new_chat_photo" (parseList parseJSON)
+      field_68 <- optionalTrueFlag obj "delete_chat_photo"
+      field_69 <- optionalTrueFlag obj "group_chat_created"
+      field_70 <- optionalTrueFlag obj "supergroup_chat_created"
+      field_71 <- optionalTrueFlag obj "channel_chat_created"
+      field_72 <- optionalWith obj "message_auto_delete_timer_changed" parseJSON
+      field_73 <- optionalWith obj "migrate_to_chat_id" parseInt64
+      field_74 <- optionalWith obj "migrate_from_chat_id" parseInt64
+      field_75 <- optionalWith obj "pinned_message" parseJSON
+      field_76 <- optionalWith obj "invoice" parseJSON
+      field_77 <- optionalWith obj "successful_payment" parseJSON
+      field_78 <- optionalWith obj "refunded_payment" parseJSON
+      field_79 <- optionalWith obj "users_shared" parseJSON
+      field_80 <- optionalWith obj "chat_shared" parseJSON
+      field_81 <- optionalWith obj "gift" parseJSON
+      field_82 <- optionalWith obj "unique_gift" parseJSON
+      field_83 <- optionalWith obj "gift_upgrade_sent" parseJSON
+      field_84 <- optionalWith obj "connected_website" parseJSON
+      field_85 <- optionalWith obj "write_access_allowed" parseJSON
+      field_86 <- optionalWith obj "passport_data" parseJSON
+      field_87 <- optionalWith obj "proximity_alert_triggered" parseJSON
+      field_88 <- optionalWith obj "boost_added" parseJSON
+      field_89 <- optionalWith obj "chat_background_set" parseJSON
+      field_90 <- optionalWith obj "checklist_tasks_done" parseJSON
+      field_91 <- optionalWith obj "checklist_tasks_added" parseJSON
+      field_92 <- optionalWith obj "community_chat_added" parseJSON
+      field_93 <- optionalWith obj "community_chat_joined" parseJSON
+      field_94 <- optionalWith obj "community_chat_removed" parseJSON
+      field_95 <- optionalWith obj "direct_message_price_changed" parseJSON
+      field_96 <- optionalWith obj "forum_topic_created" parseJSON
+      field_97 <- optionalWith obj "forum_topic_edited" parseJSON
+      field_98 <- optionalWith obj "forum_topic_closed" parseJSON
+      field_99 <- optionalWith obj "forum_topic_reopened" parseJSON
+      field_100 <- optionalWith obj "general_forum_topic_hidden" parseJSON
+      field_101 <- optionalWith obj "general_forum_topic_unhidden" parseJSON
+      field_102 <- optionalWith obj "giveaway_created" parseJSON
+      field_103 <- optionalWith obj "giveaway" parseJSON
+      field_104 <- optionalWith obj "giveaway_winners" parseJSON
+      field_105 <- optionalWith obj "giveaway_completed" parseJSON
+      field_106 <- optionalWith obj "managed_bot_created" parseJSON
+      field_107 <- optionalWith obj "paid_message_price_changed" parseJSON
+      field_108 <- optionalWith obj "paid_messages_waived" parseJSON
+      field_109 <- optionalWith obj "poll_option_added" parseJSON
+      field_110 <- optionalWith obj "poll_option_deleted" parseJSON
+      field_111 <- optionalWith obj "suggested_post_approved" parseJSON
+      field_112 <- optionalWith obj "suggested_post_approval_failed" parseJSON
+      field_113 <- optionalWith obj "suggested_post_declined" parseJSON
+      field_114 <- optionalWith obj "suggested_post_paid" parseJSON
+      field_115 <- optionalWith obj "suggested_post_refunded" parseJSON
+      field_116 <- optionalWith obj "ton_wallet_transfer" parseJSON
+      field_117 <- optionalWith obj "video_chat_scheduled" parseJSON
+      field_118 <- optionalWith obj "video_chat_started" parseJSON
+      field_119 <- optionalWith obj "video_chat_ended" parseJSON
+      field_120 <- optionalWith obj "video_chat_participants_invited" parseJSON
+      field_121 <- optionalWith obj "web_app_data" parseJSON
+      field_122 <- optionalWith obj "reply_markup" parseJSON
       pure
         MkMessage
           { message_id = field_0
@@ -1227,76 +1251,79 @@ instance FromJSON Message where
           , video = field_47
           , video_note = field_48
           , voice = field_49
-          , caption = field_50
-          , caption_entities = field_51
-          , show_caption_above_media = field_52
-          , has_media_spoiler = field_53
-          , checklist = field_54
-          , contact = field_55
-          , dice = field_56
-          , game = field_57
-          , poll = field_58
-          , venue = field_59
-          , location = field_60
-          , new_chat_members = field_61
-          , left_chat_member = field_62
-          , chat_owner_left = field_63
-          , chat_owner_changed = field_64
-          , new_chat_title = field_65
-          , new_chat_photo = field_66
-          , delete_chat_photo = field_67
-          , group_chat_created = field_68
-          , supergroup_chat_created = field_69
-          , channel_chat_created = field_70
-          , message_auto_delete_timer_changed = field_71
-          , migrate_to_chat_id = field_72
-          , migrate_from_chat_id = field_73
-          , pinned_message = field_74
-          , invoice = field_75
-          , successful_payment = field_76
-          , refunded_payment = field_77
-          , users_shared = field_78
-          , chat_shared = field_79
-          , gift = field_80
-          , unique_gift = field_81
-          , gift_upgrade_sent = field_82
-          , connected_website = field_83
-          , write_access_allowed = field_84
-          , passport_data = field_85
-          , proximity_alert_triggered = field_86
-          , boost_added = field_87
-          , chat_background_set = field_88
-          , checklist_tasks_done = field_89
-          , checklist_tasks_added = field_90
-          , community_chat_added = field_91
-          , community_chat_joined = field_92
-          , community_chat_removed = field_93
-          , direct_message_price_changed = field_94
-          , forum_topic_created = field_95
-          , forum_topic_edited = field_96
-          , forum_topic_closed = field_97
-          , forum_topic_reopened = field_98
-          , general_forum_topic_hidden = field_99
-          , general_forum_topic_unhidden = field_100
-          , giveaway_created = field_101
-          , giveaway = field_102
-          , giveaway_winners = field_103
-          , giveaway_completed = field_104
-          , managed_bot_created = field_105
-          , paid_message_price_changed = field_106
-          , poll_option_added = field_107
-          , poll_option_deleted = field_108
-          , suggested_post_approved = field_109
-          , suggested_post_approval_failed = field_110
-          , suggested_post_declined = field_111
-          , suggested_post_paid = field_112
-          , suggested_post_refunded = field_113
-          , video_chat_scheduled = field_114
-          , video_chat_started = field_115
-          , video_chat_ended = field_116
-          , video_chat_participants_invited = field_117
-          , web_app_data = field_118
-          , reply_markup = field_119
+          , widget = field_50
+          , caption = field_51
+          , caption_entities = field_52
+          , show_caption_above_media = field_53
+          , has_media_spoiler = field_54
+          , checklist = field_55
+          , contact = field_56
+          , dice = field_57
+          , game = field_58
+          , poll = field_59
+          , venue = field_60
+          , location = field_61
+          , new_chat_members = field_62
+          , left_chat_member = field_63
+          , chat_owner_left = field_64
+          , chat_owner_changed = field_65
+          , new_chat_title = field_66
+          , new_chat_photo = field_67
+          , delete_chat_photo = field_68
+          , group_chat_created = field_69
+          , supergroup_chat_created = field_70
+          , channel_chat_created = field_71
+          , message_auto_delete_timer_changed = field_72
+          , migrate_to_chat_id = field_73
+          , migrate_from_chat_id = field_74
+          , pinned_message = field_75
+          , invoice = field_76
+          , successful_payment = field_77
+          , refunded_payment = field_78
+          , users_shared = field_79
+          , chat_shared = field_80
+          , gift = field_81
+          , unique_gift = field_82
+          , gift_upgrade_sent = field_83
+          , connected_website = field_84
+          , write_access_allowed = field_85
+          , passport_data = field_86
+          , proximity_alert_triggered = field_87
+          , boost_added = field_88
+          , chat_background_set = field_89
+          , checklist_tasks_done = field_90
+          , checklist_tasks_added = field_91
+          , community_chat_added = field_92
+          , community_chat_joined = field_93
+          , community_chat_removed = field_94
+          , direct_message_price_changed = field_95
+          , forum_topic_created = field_96
+          , forum_topic_edited = field_97
+          , forum_topic_closed = field_98
+          , forum_topic_reopened = field_99
+          , general_forum_topic_hidden = field_100
+          , general_forum_topic_unhidden = field_101
+          , giveaway_created = field_102
+          , giveaway = field_103
+          , giveaway_winners = field_104
+          , giveaway_completed = field_105
+          , managed_bot_created = field_106
+          , paid_message_price_changed = field_107
+          , paid_messages_waived = field_108
+          , poll_option_added = field_109
+          , poll_option_deleted = field_110
+          , suggested_post_approved = field_111
+          , suggested_post_approval_failed = field_112
+          , suggested_post_declined = field_113
+          , suggested_post_paid = field_114
+          , suggested_post_refunded = field_115
+          , ton_wallet_transfer = field_116
+          , video_chat_scheduled = field_117
+          , video_chat_started = field_118
+          , video_chat_ended = field_119
+          , video_chat_participants_invited = field_120
+          , web_app_data = field_121
+          , reply_markup = field_122
           }
 
 instance ToJSON Message where
@@ -1353,6 +1380,7 @@ instance ToJSON Message where
           , jsonOptional "video" x.video
           , jsonOptional "video_note" x.video_note
           , jsonOptional "voice" x.voice
+          , jsonOptional "widget" x.widget
           , jsonOptional "caption" x.caption
           , jsonOptional "caption_entities" x.caption_entities
           , jsonFlag "show_caption_above_media" x.show_caption_above_media
@@ -1410,6 +1438,7 @@ instance ToJSON Message where
           , jsonOptional "giveaway_completed" x.giveaway_completed
           , jsonOptional "managed_bot_created" x.managed_bot_created
           , jsonOptional "paid_message_price_changed" x.paid_message_price_changed
+          , jsonOptional "paid_messages_waived" x.paid_messages_waived
           , jsonOptional "poll_option_added" x.poll_option_added
           , jsonOptional "poll_option_deleted" x.poll_option_deleted
           , jsonOptional "suggested_post_approved" x.suggested_post_approved
@@ -1417,6 +1446,7 @@ instance ToJSON Message where
           , jsonOptional "suggested_post_declined" x.suggested_post_declined
           , jsonOptional "suggested_post_paid" x.suggested_post_paid
           , jsonOptional "suggested_post_refunded" x.suggested_post_refunded
+          , jsonOptional "ton_wallet_transfer" x.ton_wallet_transfer
           , jsonOptional "video_chat_scheduled" x.video_chat_scheduled
           , jsonOptional "video_chat_started" x.video_chat_started
           , jsonOptional "video_chat_ended" x.video_chat_ended

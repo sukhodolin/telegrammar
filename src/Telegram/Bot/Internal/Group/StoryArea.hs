@@ -20,7 +20,7 @@ module Telegram.Bot.Internal.Group.StoryArea
   ) where
 
 import Data.Aeson (ToJSON (..))
-import Telegram.Bot.Internal.Group.StoryAreaPosition (StoryAreaPosition)
+import Telegram.Bot.Internal.Group.AreaPosition (AreaPosition)
 import Telegram.Bot.Internal.Group.StoryAreaType (StoryAreaType)
 import Telegram.Bot.Support (jsonField, jsonObject)
 
@@ -32,7 +32,7 @@ data StoryArea = MkStoryArea
   { -- | Position of the area
     --
     -- Wire key: @position@.
-    position :: StoryAreaPosition
+    position :: AreaPosition
   , -- | Type of the area
     --
     -- Wire key: @type@.
@@ -44,7 +44,7 @@ data StoryArea = MkStoryArea
 --
 -- Every optional field starts absent, every optional true-flag starts
 -- false, and raw additional parameters start empty.
-mkStoryArea :: StoryAreaPosition -> StoryAreaType -> StoryArea
+mkStoryArea :: AreaPosition -> StoryAreaType -> StoryArea
 mkStoryArea arg0 arg1 =
   MkStoryArea
     { position = arg0
