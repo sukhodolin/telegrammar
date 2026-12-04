@@ -23,7 +23,7 @@ import Data.Int (Int64)
 import Data.Text (Text)
 import Telegram.Bot.Support (Method (..), TrueValue, encodeJson, planRequestBody, planned, plannedMaybe)
 
--- | Use this method to send answers to callback queries sent from inline keyboards. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
+-- | Use this method to send answers to callback queries sent from inline keyboards or rich messages. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
 --
 -- Wire method spelling: @answerCallbackQuery@.
 --

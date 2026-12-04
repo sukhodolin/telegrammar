@@ -24,7 +24,7 @@ import System.Exit (ExitCode (ExitFailure), exitWith)
 import System.IO (hFlush, stderr, stdout)
 import System.Posix.Signals (Handler (Catch), installHandler, sigINT, sigTERM)
 import Telegram.Bot.Methods.GetMe qualified as GetMe
-import Telegram.Bot.Types (User (..))
+import Telegram.Bot.Types (BotFullInfo (..))
 import Wizard.Bot (Bot, Env (..), echoLine)
 import Wizard.Call (Reply (..), call, setback)
 import Wizard.Loop (runWizard)
@@ -63,11 +63,11 @@ botToken = do
 -- | The proof the transport, the request planner and the generated result codec line up against the live API,
 -- and where the bot learns the id and the name the run then carries. It runs hushed and in no room: there is
 -- none to relay a refusal into yet, and a refusal here is what the exit line says.
-handshake :: Client -> IO (Reply User)
+handshake :: Client -> IO (Reply BotFullInfo)
 handshake transport = do
   cell <- newIORef WizardState {rooms = Map.empty}
   runReaderT
-    (call GetMe.mkGetMe :: Bot (Reply User))
+    (call GetMe.mkGetMe :: Bot (Reply BotFullInfo))
     Env
       { client = transport
       , botId = UserId 0

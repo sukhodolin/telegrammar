@@ -1,6 +1,6 @@
 # telegrammar
 
-The whole [Telegram Bot API](https://core.telegram.org/bots/api) as Haskell types: a record for every object, a request record for every method, and the JSON codecs between them. This release covers Bot API 10.4.
+The whole [Telegram Bot API](https://core.telegram.org/bots/api) as Haskell types: a record for every object, a request record for every method, and the JSON codecs between them. This release covers Bot API 10.5.
 
 ```haskell
 -- Long-poll for updates forever and greet the sender of every message.
@@ -45,7 +45,7 @@ telegrammar is distributed from this repository. Point your `cabal.project` at a
 source-repository-package
   type: git
   location: https://github.com/sukhodolin/telegrammar.git
-  tag: v0.2.0.0
+  tag: v0.3.0.0
 ```
 
 and add `telegrammar` to the `build-depends` of your component.
@@ -75,7 +75,7 @@ call manager token request = do
   either (\why -> fail (why <> " in " <> show body)) pure (eitherDecode body >>= parseEither result)
 ```
 
-The `Method` class ties each request type to its result type, so `call` returns a `User` for `GetMe`, a `Message` for `SendMessage`, and a `[Update]` for `GetUpdates`.
+The `Method` class ties each request type to its result type, so `call` returns a `BotFullInfo` for `GetMe`, a `Message` for `SendMessage`, and a `[Update]` for `GetUpdates`.
 
 A body is multipart exactly when the request carries an upload. [`examples/wizard/src/Wizard/Transport.hs`](examples/wizard/src/Wizard/Transport.hs) is a full transport that handles both kinds, reports every failure as a value, and keeps the token out of its logs.
 

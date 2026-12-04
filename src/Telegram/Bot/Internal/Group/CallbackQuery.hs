@@ -25,7 +25,7 @@ import Telegram.Bot.Internal.Group.ChecklistTasksAdded (MaybeInaccessibleMessage
 import Telegram.Bot.Internal.Group.User (User)
 import Telegram.Bot.Support (jsonField, jsonObject, jsonOptional, optionalWith, requiredWith)
 
--- | This object represents an incoming callback query from a callback button in an inline keyboard. If the button that originated the query was attached to a message sent by the bot, the field message will be present. If the button was attached to a message sent via the bot (in inline mode), the field inline_message_id will be present. Exactly one of the fields data or game_short_name will be present.
+-- | This object represents an incoming callback query from a callback button in an inline keyboard or in a rich message. If the button that originated the query belongs to a message sent by the bot, the field message will be present, unless the field inline_message_id is used instead as specified by the parameter callback_query_mode of the method setMySettings. If the button belongs to a message sent via the bot (in inline mode), the field inline_message_id will be present. Exactly one of the fields data or game_short_name will be present.
 --
 -- Source: <https://core.telegram.org/bots/api#callbackquery>.
 -- Codec directions: decoded from responses, encoded into requests.
@@ -43,7 +43,7 @@ data CallbackQuery = MkCallbackQuery
     -- Wire key: @message@.
     -- Omitted from an encoded request when it is @Nothing@.
     message :: Maybe MaybeInaccessibleMessage
-  , -- | Optional. Identifier of the message sent via the bot in inline mode, that originated the query
+  , -- | Optional. Identifier of the message sent via the bot in inline mode, that originated the query. Can also be present for messages sent by the bot, depending on the parameter callback_query_mode of the method setMySettings.
     --
     -- Wire key: @inline_message_id@.
     -- Omitted from an encoded request when it is @Nothing@.

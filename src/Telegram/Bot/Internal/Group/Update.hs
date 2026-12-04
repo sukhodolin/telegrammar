@@ -115,7 +115,7 @@ data Update = MkUpdate
     -- Wire key: @inline_query@.
     -- Omitted from an encoded request when it is @Nothing@.
     inline_query :: Maybe InlineQuery
-  , -- | Optional. The result of an inline query that was chosen by a user and sent to their chat partner. Please see our documentation on the feedback collecting for details on how to enable these updates for your bot.
+  , -- | Optional. The result of an inline query that was chosen by a user and sent to their chat partner. Please see our documentation on the feedback collecting for details on how to enable these updates for your bot. The updates can also be enabled using the parameter inline_feedback_share_denominator of the method setMySettings.
     --
     -- Wire key: @chosen_inline_result@.
     -- Omitted from an encoded request when it is @Nothing@.
