@@ -26,7 +26,7 @@ import Telegram.Bot.Internal.Group.EphemeralMessageParameters (EphemeralMessageP
 import Telegram.Bot.Internal.Group.IntegerOrString (IntegerOrString)
 import Telegram.Bot.Internal.Group.MessageEntity (MessageEntity)
 import Telegram.Bot.Internal.Group.ReplyMarkup (ReplyMarkup)
-import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters)
+import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters, planReplyParameters)
 import Telegram.Bot.Internal.Group.SuggestedPostParameters (SuggestedPostParameters)
 import Telegram.Bot.Support (FileCapability (..), InputFile, Method (..), encodeJson, filePolicy, planFileValue, planList, planRequestBody, planned, plannedMaybe)
 
@@ -45,10 +45,11 @@ data SendVideo = MkSendVideo
     -- Wire key: @business_connection_id@.
     -- Omitted from an encoded request when it is @Nothing@.
     business_connection_id :: Maybe Text
-  , -- | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format \@username
+  , -- | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format \@username; required unless the message is sent as an ephemeral reply to a callback query
     --
     -- Wire key: @chat_id@.
-    chat_id :: IntegerOrString
+    -- Omitted from an encoded request when it is @Nothing@.
+    chat_id :: Maybe IntegerOrString
   , -- | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     --
     -- Wire key: @message_thread_id@.
@@ -177,15 +178,15 @@ data SendVideo = MkSendVideo
 --
 -- Every optional field starts absent, every optional true-flag starts
 -- false, and raw additional parameters start empty.
-mkSendVideo :: IntegerOrString -> InputFile -> SendVideo
-mkSendVideo arg0 arg1 =
+mkSendVideo :: InputFile -> SendVideo
+mkSendVideo arg0 =
   MkSendVideo
     { business_connection_id = Nothing
-    , chat_id = arg0
+    , chat_id = Nothing
     , message_thread_id = Nothing
     , direct_messages_topic_id = Nothing
     , ephemeral_message_parameters = Nothing
-    , video = arg1
+    , video = arg0
     , duration = Nothing
     , width = Nothing
     , height = Nothing
@@ -242,7 +243,7 @@ instance Method SendVideo where
       ]
       ( concat
           [ plannedMaybe "business_connection_id" x.business_connection_id encodeJson
-          , planned "chat_id" (encodeJson x.chat_id)
+          , plannedMaybe "chat_id" x.chat_id encodeJson
           , plannedMaybe "message_thread_id" x.message_thread_id encodeJson
           , plannedMaybe "direct_messages_topic_id" x.direct_messages_topic_id encodeJson
           , plannedMaybe "ephemeral_message_parameters" x.ephemeral_message_parameters encodeJson
@@ -264,7 +265,7 @@ instance Method SendVideo where
           , plannedMaybe "allow_paid_broadcast" x.allow_paid_broadcast encodeJson
           , plannedMaybe "message_effect_id" x.message_effect_id encodeJson
           , plannedMaybe "suggested_post_parameters" x.suggested_post_parameters encodeJson
-          , plannedMaybe "reply_parameters" x.reply_parameters encodeJson
+          , plannedMaybe "reply_parameters" x.reply_parameters planReplyParameters
           , plannedMaybe "reply_markup" x.reply_markup encodeJson
           ]
       )

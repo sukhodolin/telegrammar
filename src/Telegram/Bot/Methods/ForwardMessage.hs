@@ -36,7 +36,7 @@ import Telegram.Bot.Support (Method (..), encodeJson, planRequestBody, planned, 
 -- collision, a refused file source, or a documented local validator fails
 -- before any transport runs.
 data ForwardMessage = MkForwardMessage
-  { -- | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format \@username
+  { -- | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format \@username
     --
     -- Wire key: @chat_id@.
     chat_id :: IntegerOrString
@@ -50,7 +50,7 @@ data ForwardMessage = MkForwardMessage
     -- Wire key: @direct_messages_topic_id@.
     -- Omitted from an encoded request when it is @Nothing@.
     direct_messages_topic_id :: Maybe Int64
-  , -- | Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup or channel in the format \@username)
+  , -- | Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format \@username)
     --
     -- Wire key: @from_chat_id@.
     from_chat_id :: IntegerOrString

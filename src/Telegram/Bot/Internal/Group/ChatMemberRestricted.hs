@@ -77,7 +77,7 @@ data ChatMemberRestricted = MkChatMemberRestricted
     --
     -- Wire key: @can_send_polls@.
     can_send_polls :: Bool
-  , -- | True, if the user is allowed to send animations, games, stickers and use inline bots
+  , -- | True, if the user is allowed to send animations, games, stickers, widgets and use inline bots
     --
     -- Wire key: @can_send_other_messages@.
     can_send_other_messages :: Bool

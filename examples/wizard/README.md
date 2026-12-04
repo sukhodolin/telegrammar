@@ -93,7 +93,7 @@ Types come from `Telegram.Bot.Types`, the façade that re-exports every record. 
 Methods come one module each from `Telegram.Bot.Methods.<Name>`, imported qualified. `mk<Name>` takes exactly the required parameters, and an optional parameter is set by qualified record update:
 
 ```haskell
-(SendMessage.mkSendMessage (chatArg room.chat) body) {SendMessage.message_thread_id = threadArg room}
+(SendMessage.mkSendMessage body) {SendMessage.chat_id = Just (chatArg room.chat), SendMessage.message_thread_id = threadArg room}
 ```
 
 For a record update on a *type* from the façade, qualify with an alias that carries just that record, because the façade re-exports many records sharing a field name and a module-wide alias is still ambiguous:

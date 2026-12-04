@@ -40,7 +40,7 @@ data SendGift = MkSendGift
     -- Wire key: @user_id@.
     -- Omitted from an encoded request when it is @Nothing@.
     user_id :: Maybe Int64
-  , -- | Required if user_id is not specified. Unique identifier for the chat or username of the channel (in the format \@username) that will receive the gift.
+  , -- | Required if user_id is not specified. Unique identifier for the chat that will receive the gift or username of the channel in the format \@username.
     --
     -- Wire key: @chat_id@.
     -- Omitted from an encoded request when it is @Nothing@.

@@ -41,7 +41,7 @@ data StopPoll = MkStopPoll
     -- Wire key: @business_connection_id@.
     -- Omitted from an encoded request when it is @Nothing@.
     business_connection_id :: Maybe Text
-  , -- | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format \@username
+  , -- | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format \@username
     --
     -- Wire key: @chat_id@.
     chat_id :: IntegerOrString

@@ -170,14 +170,14 @@ clockStamp = Text.pack . formatTime defaultTimeLocale "%H:%M:%S" <$> getZonedTim
 -- | A request addressed at a room: its chat and, in a forum topic, its thread, both as the generated fields.
 messageTo :: Room -> Text -> SendMessage.SendMessage
 messageTo room body =
-  (SendMessage.mkSendMessage (chatArg room.chat) body)
-    {SendMessage.message_thread_id = threadArg room}
+  (SendMessage.mkSendMessage body)
+    {SendMessage.chat_id = Just (chatArg room.chat), SendMessage.message_thread_id = threadArg room}
 
 -- | A rich message addressed at a room.
 richTo :: Room -> InputRichMessage -> SendRichMessage.SendRichMessage
 richTo room body =
-  (SendRichMessage.mkSendRichMessage (chatArg room.chat) body)
-    {SendRichMessage.message_thread_id = threadArg room}
+  (SendRichMessage.mkSendRichMessage body)
+    {SendRichMessage.chat_id = Just (chatArg room.chat), SendRichMessage.message_thread_id = threadArg room}
 
 -- | A chat action addressed at a room.
 actionTo :: Room -> Text -> SendChatAction.SendChatAction

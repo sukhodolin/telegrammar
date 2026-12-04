@@ -1,6 +1,6 @@
 # telegrammar
 
-The whole [Telegram Bot API](https://core.telegram.org/bots/api) as Haskell types: a record for every object, a request record for every method, and the JSON codecs between them. This release covers Bot API 10.3.
+The whole [Telegram Bot API](https://core.telegram.org/bots/api) as Haskell types: a record for every object, a request record for every method, and the JSON codecs between them. This release covers Bot API 10.4.
 
 ```haskell
 -- Long-poll for updates forever and greet the sender of every message.
@@ -9,8 +9,14 @@ poll manager token offset = do
   updates <- call manager token (GetUpdates.mkGetUpdates {GetUpdates.offset = offset, GetUpdates.timeout = Just 25})
   forM_ updates $ \update ->
     forM_ update.message $ \message ->
-      call manager token (mkSendMessage (IntegerOrStringViaInteger message.chat.id) (greeting message))
+      call manager token (replyTo message)
   poll manager token (if null updates then offset else Just (maximum [update.update_id | update <- updates] + 1))
+
+-- The greeting, sent to the chat the message came from.
+replyTo :: Message -> SendMessage.SendMessage
+replyTo message =
+  (SendMessage.mkSendMessage (greeting message))
+    {SendMessage.chat_id = Just (IntegerOrStringViaInteger message.chat.id)}
 
 -- The sender's first name, or the chat's id for a message that has no sender.
 greeting :: Message -> Text
@@ -39,7 +45,7 @@ telegrammar is distributed from this repository. Point your `cabal.project` at a
 source-repository-package
   type: git
   location: https://github.com/sukhodolin/telegrammar.git
-  tag: v0.1.0.0
+  tag: v0.2.0.0
 ```
 
 and add `telegrammar` to the `build-depends` of your component.
@@ -83,8 +89,8 @@ import Telegram.Bot.Types (IntegerOrString (..))
 
 message :: SendMessage.SendMessage
 message =
-  (SendMessage.mkSendMessage (IntegerOrStringViaInteger 123456789) "<b>hi</b>")
-    {SendMessage.parse_mode = Just "HTML"}
+  (SendMessage.mkSendMessage "<b>hi</b>")
+    {SendMessage.chat_id = Just (IntegerOrStringViaInteger 123456789), SendMessage.parse_mode = Just "HTML"}
 ```
 
 Types come from `Telegram.Bot.Types`. Many records there share field names, so to update a field of one, import that record under an alias of its own:
@@ -110,8 +116,8 @@ import Telegram.Bot.Types (InputFile (..), IntegerOrString (..), UploadSource (.
 
 photo :: SendPhoto.SendPhoto
 photo =
-  (SendPhoto.mkSendPhoto (IntegerOrStringViaInteger 123456789) (Upload (UploadPath "cat.jpg")))
-    {SendPhoto.caption = Just "A cat"}
+  (SendPhoto.mkSendPhoto (Upload (UploadPath "cat.jpg")))
+    {SendPhoto.chat_id = Just (IntegerOrStringViaInteger 123456789), SendPhoto.caption = Just "A cat"}
 ```
 
 Planning never opens the file. It names a multipart part for each upload, points the payload at it, and hands the transport the list of sources to read.

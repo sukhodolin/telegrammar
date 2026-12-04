@@ -1,6 +1,6 @@
 cabal-version:   3.0
 name:            telegrammar
-version:         0.1.0.0
+version:         0.2.0.0
 synopsis:        The whole Telegram Bot API as Haskell types, requests, and codecs
 description:
   A record for every Telegram Bot API object, a request record for every
@@ -8,7 +8,7 @@ description:
   that checks them before anything is sent, results are decoded by the
   matching parsers, and the HTTP transport stays yours. The README shows a
   first bot.
-  This release covers Bot API 10.3.
+  This release covers Bot API 10.4.
 
 license:         MIT
 license-file:    LICENSE
@@ -41,6 +41,7 @@ library
     Telegram.Bot.Methods.AnswerPreCheckoutQuery
     Telegram.Bot.Methods.AnswerShippingQuery
     Telegram.Bot.Methods.AnswerWebAppQuery
+    Telegram.Bot.Methods.AnswerWidgetQuery
     Telegram.Bot.Methods.ApproveChatJoinRequest
     Telegram.Bot.Methods.ApproveSuggestedPost
     Telegram.Bot.Methods.BanChatMember
@@ -59,6 +60,7 @@ library
     Telegram.Bot.Methods.DeclineChatJoinRequest
     Telegram.Bot.Methods.DeclineSuggestedPost
     Telegram.Bot.Methods.DeleteAllMessageReactions
+    Telegram.Bot.Methods.DeleteBusinessAccountGift
     Telegram.Bot.Methods.DeleteBusinessMessages
     Telegram.Bot.Methods.DeleteChatPhoto
     Telegram.Bot.Methods.DeleteChatStickerSet
@@ -86,6 +88,8 @@ library
     Telegram.Bot.Methods.EditMessageMedia
     Telegram.Bot.Methods.EditMessageReplyMarkup
     Telegram.Bot.Methods.EditMessageText
+    Telegram.Bot.Methods.EditMessageWidgetData
+    Telegram.Bot.Methods.EditSharedWidgetData
     Telegram.Bot.Methods.EditStory
     Telegram.Bot.Methods.EditUserStarSubscription
     Telegram.Bot.Methods.ExportChatInviteLink
@@ -101,6 +105,7 @@ library
     Telegram.Bot.Methods.GetChatMember
     Telegram.Bot.Methods.GetChatMemberCount
     Telegram.Bot.Methods.GetChatMenuButton
+    Telegram.Bot.Methods.GetChatShareThemeBackdrops
     Telegram.Bot.Methods.GetCustomEmojiStickers
     Telegram.Bot.Methods.GetFile
     Telegram.Bot.Methods.GetForumTopicIconStickers
@@ -116,6 +121,7 @@ library
     Telegram.Bot.Methods.GetMyStarBalance
     Telegram.Bot.Methods.GetStarTransactions
     Telegram.Bot.Methods.GetStickerSet
+    Telegram.Bot.Methods.GetUniqueGift
     Telegram.Bot.Methods.GetUpdates
     Telegram.Bot.Methods.GetUserChatBoosts
     Telegram.Bot.Methods.GetUserGifts
@@ -166,11 +172,13 @@ library
     Telegram.Bot.Methods.SendPoll
     Telegram.Bot.Methods.SendRichMessage
     Telegram.Bot.Methods.SendRichMessageDraft
+    Telegram.Bot.Methods.SendSharedWidget
     Telegram.Bot.Methods.SendSticker
     Telegram.Bot.Methods.SendVenue
     Telegram.Bot.Methods.SendVideo
     Telegram.Bot.Methods.SendVideoNote
     Telegram.Bot.Methods.SendVoice
+    Telegram.Bot.Methods.SendWidget
     Telegram.Bot.Methods.SetBusinessAccountBio
     Telegram.Bot.Methods.SetBusinessAccountGiftSettings
     Telegram.Bot.Methods.SetBusinessAccountName
@@ -226,6 +234,7 @@ library
     Telegram.Bot.Internal.Group.AcceptedGiftTypes
     Telegram.Bot.Internal.Group.AffiliateInfo
     Telegram.Bot.Internal.Group.Animation
+    Telegram.Bot.Internal.Group.AreaPosition
     Telegram.Bot.Internal.Group.Audio
     Telegram.Bot.Internal.Group.BackgroundFill
     Telegram.Bot.Internal.Group.BackgroundFillFreeformGradient
@@ -287,6 +296,11 @@ library
     Telegram.Bot.Internal.Group.ChatOwnerLeft
     Telegram.Bot.Internal.Group.ChatPermissions
     Telegram.Bot.Internal.Group.ChatPhoto
+    Telegram.Bot.Internal.Group.ChatShareTheme
+    Telegram.Bot.Internal.Group.ChatShareThemeBackdrop
+    Telegram.Bot.Internal.Group.ChatShareThemeBackdrops
+    Telegram.Bot.Internal.Group.ChatShareThemeEmoji
+    Telegram.Bot.Internal.Group.ChatShareThemeUniqueGift
     Telegram.Bot.Internal.Group.ChatShared
     Telegram.Bot.Internal.Group.Checklist
     Telegram.Bot.Internal.Group.ChecklistTask
@@ -303,6 +317,9 @@ library
     Telegram.Bot.Internal.Group.DirectMessagesTopic
     Telegram.Bot.Internal.Group.DisabledButton
     Telegram.Bot.Internal.Group.Document
+    Telegram.Bot.Internal.Group.EmojiType
+    Telegram.Bot.Internal.Group.EmojiTypeCustomEmoji
+    Telegram.Bot.Internal.Group.EmojiTypeEmoji
     Telegram.Bot.Internal.Group.EncryptedCredentials
     Telegram.Bot.Internal.Group.EncryptedPassportElement
     Telegram.Bot.Internal.Group.EphemeralMessageParameters
@@ -402,12 +419,14 @@ library
     Telegram.Bot.Internal.Group.InputRichMessage
     Telegram.Bot.Internal.Group.InputRichMessageContent
     Telegram.Bot.Internal.Group.InputRichMessageMedia
+    Telegram.Bot.Internal.Group.InputSharedWidgetMessageContent
     Telegram.Bot.Internal.Group.InputSticker
     Telegram.Bot.Internal.Group.InputStoryContent
     Telegram.Bot.Internal.Group.InputStoryContentPhoto
     Telegram.Bot.Internal.Group.InputStoryContentVideo
     Telegram.Bot.Internal.Group.InputTextMessageContent
     Telegram.Bot.Internal.Group.InputVenueMessageContent
+    Telegram.Bot.Internal.Group.InputWidgetMessageContent
     Telegram.Bot.Internal.Group.IntegerOrString
     Telegram.Bot.Internal.Group.Invoice
     Telegram.Bot.Internal.Group.KeyboardButton
@@ -455,6 +474,7 @@ library
     Telegram.Bot.Internal.Group.PaidMediaPurchased
     Telegram.Bot.Internal.Group.PaidMediaVideo
     Telegram.Bot.Internal.Group.PaidMessagePriceChanged
+    Telegram.Bot.Internal.Group.PaidMessagesWaived
     Telegram.Bot.Internal.Group.PassportData
     Telegram.Bot.Internal.Group.PassportElementError
     Telegram.Bot.Internal.Group.PassportElementErrorDataField
@@ -522,6 +542,7 @@ library
     Telegram.Bot.Internal.Group.SentGuestMessage
     Telegram.Bot.Internal.Group.SentWebAppMessage
     Telegram.Bot.Internal.Group.SharedUser
+    Telegram.Bot.Internal.Group.SharedWidgetQuery
     Telegram.Bot.Internal.Group.ShippingAddress
     Telegram.Bot.Internal.Group.ShippingOption
     Telegram.Bot.Internal.Group.ShippingQuery
@@ -532,7 +553,6 @@ library
     Telegram.Bot.Internal.Group.StickerSet
     Telegram.Bot.Internal.Group.Story
     Telegram.Bot.Internal.Group.StoryArea
-    Telegram.Bot.Internal.Group.StoryAreaPosition
     Telegram.Bot.Internal.Group.StoryAreaType
     Telegram.Bot.Internal.Group.StoryAreaTypeLink
     Telegram.Bot.Internal.Group.StoryAreaTypeLocation
@@ -545,6 +565,11 @@ library
     Telegram.Bot.Internal.Group.SuggestedPostPrice
     Telegram.Bot.Internal.Group.SwitchInlineQueryChosenChat
     Telegram.Bot.Internal.Group.TextQuote
+    Telegram.Bot.Internal.Group.TonNft
+    Telegram.Bot.Internal.Group.TonNftAttribute
+    Telegram.Bot.Internal.Group.TonWalletCard
+    Telegram.Bot.Internal.Group.TonWalletCardSticker
+    Telegram.Bot.Internal.Group.TonWalletTransfer
     Telegram.Bot.Internal.Group.TransactionPartner
     Telegram.Bot.Internal.Group.TransactionPartnerAffiliateProgram
     Telegram.Bot.Internal.Group.TransactionPartnerChat
@@ -579,6 +604,13 @@ library
     Telegram.Bot.Internal.Group.WebAppData
     Telegram.Bot.Internal.Group.WebAppInfo
     Telegram.Bot.Internal.Group.WebhookInfo
+    Telegram.Bot.Internal.Group.Widget
+    Telegram.Bot.Internal.Group.WidgetQuery
+    Telegram.Bot.Internal.Group.WidgetQueryType
+    Telegram.Bot.Internal.Group.WidgetQueryTypeData
+    Telegram.Bot.Internal.Group.WidgetQueryTypeSentTransaction
+    Telegram.Bot.Internal.Group.WidgetQueryTypeSignData
+    Telegram.Bot.Internal.Group.WidgetQueryWallet
     Telegram.Bot.Internal.Group.WriteAccessAllowed
 
   build-depends:

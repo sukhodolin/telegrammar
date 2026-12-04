@@ -25,11 +25,11 @@ import Telegram.Bot.Internal.Group.IntegerOrString (IntegerOrString)
 import Telegram.Bot.Internal.Group.MessageEntity (MessageEntity)
 import Telegram.Bot.Internal.Group.MessageId (MessageId)
 import Telegram.Bot.Internal.Group.ReplyMarkup (ReplyMarkup)
-import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters)
+import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters, planReplyParameters)
 import Telegram.Bot.Internal.Group.SuggestedPostParameters (SuggestedPostParameters)
 import Telegram.Bot.Support (Method (..), encodeJson, planList, planRequestBody, planned, plannedMaybe)
 
--- | Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice messages can\'t be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn\'t have a link to the original message. Returns the MessageId of the sent message on success.
+-- | Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can\'t be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn\'t have a link to the original message. Returns the MessageId of the sent message on success.
 --
 -- Wire method spelling: @copyMessage@.
 --
@@ -39,7 +39,7 @@ import Telegram.Bot.Support (Method (..), encodeJson, planList, planRequestBody,
 -- collision, a refused file source, or a documented local validator fails
 -- before any transport runs.
 data CopyMessage = MkCopyMessage
-  { -- | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format \@username
+  { -- | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format \@username
     --
     -- Wire key: @chat_id@.
     chat_id :: IntegerOrString
@@ -53,7 +53,7 @@ data CopyMessage = MkCopyMessage
     -- Wire key: @direct_messages_topic_id@.
     -- Omitted from an encoded request when it is @Nothing@.
     direct_messages_topic_id :: Maybe Int64
-  , -- | Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup or channel in the format \@username)
+  , -- | Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format \@username)
     --
     -- Wire key: @from_chat_id@.
     from_chat_id :: IntegerOrString
@@ -195,7 +195,7 @@ instance Method CopyMessage where
           , plannedMaybe "allow_paid_broadcast" x.allow_paid_broadcast encodeJson
           , plannedMaybe "message_effect_id" x.message_effect_id encodeJson
           , plannedMaybe "suggested_post_parameters" x.suggested_post_parameters encodeJson
-          , plannedMaybe "reply_parameters" x.reply_parameters encodeJson
+          , plannedMaybe "reply_parameters" x.reply_parameters planReplyParameters
           , plannedMaybe "reply_markup" x.reply_markup encodeJson
           ]
       )

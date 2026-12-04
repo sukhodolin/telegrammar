@@ -41,7 +41,9 @@ import Telegram.Bot.Internal.Group.PaidMediaPurchased (PaidMediaPurchased)
 import Telegram.Bot.Internal.Group.Poll (Poll)
 import Telegram.Bot.Internal.Group.PollAnswer (PollAnswer)
 import Telegram.Bot.Internal.Group.PreCheckoutQuery (PreCheckoutQuery)
+import Telegram.Bot.Internal.Group.SharedWidgetQuery (SharedWidgetQuery)
 import Telegram.Bot.Internal.Group.ShippingQuery (ShippingQuery)
+import Telegram.Bot.Internal.Group.WidgetQuery (WidgetQuery)
 import Telegram.Bot.Support (DecodeError (..), DecodedUpdate (..), InvalidUpdateEnvelope (..), UpdateFieldDecoder, UpdatePart (..), decodeUpdateBatchWith, decodeUpdateWith, parseAtField)
 
 -- | One decoded payload of an update.
@@ -79,6 +81,10 @@ data UpdatePayload
     UpdatePayloadChosenInlineResult ChosenInlineResult
   | -- | The @callback_query@ payload.
     UpdatePayloadCallbackQuery CallbackQuery
+  | -- | The @widget_query@ payload.
+    UpdatePayloadWidgetQuery WidgetQuery
+  | -- | The @shared_widget_query@ payload.
+    UpdatePayloadSharedWidgetQuery SharedWidgetQuery
   | -- | The @shipping_query@ payload.
     UpdatePayloadShippingQuery ShippingQuery
   | -- | The @pre_checkout_query@ payload.
@@ -141,6 +147,8 @@ updatePayloadDecoders =
   , ("inline_query", parseAtField "inline_query" (fmap UpdatePayloadInlineQuery . parseJSON))
   , ("chosen_inline_result", parseAtField "chosen_inline_result" (fmap UpdatePayloadChosenInlineResult . parseJSON))
   , ("callback_query", parseAtField "callback_query" (fmap UpdatePayloadCallbackQuery . parseJSON))
+  , ("widget_query", parseAtField "widget_query" (fmap UpdatePayloadWidgetQuery . parseJSON))
+  , ("shared_widget_query", parseAtField "shared_widget_query" (fmap UpdatePayloadSharedWidgetQuery . parseJSON))
   , ("shipping_query", parseAtField "shipping_query" (fmap UpdatePayloadShippingQuery . parseJSON))
   , ("pre_checkout_query", parseAtField "pre_checkout_query" (fmap UpdatePayloadPreCheckoutQuery . parseJSON))
   , ("purchased_paid_media", parseAtField "purchased_paid_media" (fmap UpdatePayloadPurchasedPaidMedia . parseJSON))

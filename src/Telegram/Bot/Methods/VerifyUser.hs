@@ -21,7 +21,8 @@ module Telegram.Bot.Methods.VerifyUser
 import Data.Aeson (FromJSON (..), Object)
 import Data.Int (Int64)
 import Data.Text (Text)
-import Telegram.Bot.Support (Method (..), TrueValue, encodeJson, planRequestBody, planned, plannedMaybe)
+import Telegram.Bot.Internal.Group.MessageEntity (MessageEntity)
+import Telegram.Bot.Support (Method (..), TrueValue, encodeJson, planList, planRequestBody, planned, plannedMaybe)
 
 -- | Verifies a user on behalf of the organization which is represented by the bot. Returns True on success.
 --
@@ -42,6 +43,16 @@ data VerifyUser = MkVerifyUser
     -- Wire key: @custom_description@.
     -- Omitted from an encoded request when it is @Nothing@.
     custom_description :: Maybe Text
+  , -- | Mode for parsing entities in the custom description. See formatting options for more details. Only \"text_link\" entities are supported.
+    --
+    -- Wire key: @custom_description_parse_mode@.
+    -- Omitted from an encoded request when it is @Nothing@.
+    custom_description_parse_mode :: Maybe Text
+  , -- | A JSON-serialized list of special entities that appear in the custom description, which can be specified instead of custom_description_parse_mode. Only \"text_link\" entities are supported.
+    --
+    -- Wire key: @custom_description_entities@.
+    -- Omitted from an encoded request when it is @Nothing@.
+    custom_description_entities :: Maybe [MessageEntity]
   , -- | Raw additional parameters, merged into the request beside the
     -- documented ones. A key colliding with a documented parameter or with
     -- an allocated attachment part is refused by the checked planner.
@@ -58,6 +69,8 @@ mkVerifyUser arg0 =
   MkVerifyUser
     { user_id = arg0
     , custom_description = Nothing
+    , custom_description_parse_mode = Nothing
+    , custom_description_entities = Nothing
     , extra = mempty
     }
 
@@ -69,10 +82,14 @@ instance Method VerifyUser where
       "verifyUser"
       [ "user_id"
       , "custom_description"
+      , "custom_description_parse_mode"
+      , "custom_description_entities"
       ]
       ( concat
           [ planned "user_id" (encodeJson x.user_id)
           , plannedMaybe "custom_description" x.custom_description encodeJson
+          , plannedMaybe "custom_description_parse_mode" x.custom_description_parse_mode encodeJson
+          , plannedMaybe "custom_description_entities" x.custom_description_entities (planList encodeJson)
           ]
       )
       x.extra

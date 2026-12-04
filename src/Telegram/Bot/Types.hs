@@ -12,6 +12,7 @@ module Telegram.Bot.Types
   ( AcceptedGiftTypes (..)
   , AffiliateInfo (..)
   , Animation (..)
+  , AreaPosition (..)
   , Audio (..)
   , BackgroundFill (..)
   , BackgroundFillFreeformGradient (..)
@@ -73,6 +74,11 @@ module Telegram.Bot.Types
   , ChatOwnerLeft (..)
   , ChatPermissions (..)
   , ChatPhoto (..)
+  , ChatShareTheme (..)
+  , ChatShareThemeBackdrop (..)
+  , ChatShareThemeBackdrops (..)
+  , ChatShareThemeEmoji (..)
+  , ChatShareThemeUniqueGift (..)
   , ChatShared (..)
   , Checklist (..)
   , ChecklistTask (..)
@@ -90,6 +96,9 @@ module Telegram.Bot.Types
   , DirectMessagesTopic (..)
   , DisabledButton (..)
   , Document (..)
+  , EmojiType (..)
+  , EmojiTypeCustomEmoji (..)
+  , EmojiTypeEmoji (..)
   , EncryptedCredentials (..)
   , EncryptedPassportElement (..)
   , EphemeralMessageParameters (..)
@@ -197,12 +206,14 @@ module Telegram.Bot.Types
   , InputRichMessage (..)
   , InputRichMessageContent (..)
   , InputRichMessageMedia (..)
+  , InputSharedWidgetMessageContent (..)
   , InputSticker (..)
   , InputStoryContent (..)
   , InputStoryContentPhoto (..)
   , InputStoryContentVideo (..)
   , InputTextMessageContent (..)
   , InputVenueMessageContent (..)
+  , InputWidgetMessageContent (..)
   , IntegerOrString (..)
   , Invoice (..)
   , KeyboardButton (..)
@@ -252,6 +263,7 @@ module Telegram.Bot.Types
   , PaidMediaPurchased (..)
   , PaidMediaVideo (..)
   , PaidMessagePriceChanged (..)
+  , PaidMessagesWaived (..)
   , PassportData (..)
   , PassportElementError (..)
   , PassportElementErrorDataField (..)
@@ -346,11 +358,13 @@ module Telegram.Bot.Types
   , RichTextSubscript (..)
   , RichTextSuperscript (..)
   , RichTextTextMention (..)
+  , RichTextTonAddress (..)
   , RichTextUnderline (..)
   , RichTextUrl (..)
   , SentGuestMessage (..)
   , SentWebAppMessage (..)
   , SharedUser (..)
+  , SharedWidgetQuery (..)
   , ShippingAddress (..)
   , ShippingOption (..)
   , ShippingQuery (..)
@@ -361,7 +375,6 @@ module Telegram.Bot.Types
   , StickerSet (..)
   , Story (..)
   , StoryArea (..)
-  , StoryAreaPosition (..)
   , StoryAreaType (..)
   , StoryAreaTypeLink (..)
   , StoryAreaTypeLocation (..)
@@ -379,6 +392,11 @@ module Telegram.Bot.Types
   , SuggestedPostRefunded (..)
   , SwitchInlineQueryChosenChat (..)
   , TextQuote (..)
+  , TonNft (..)
+  , TonNftAttribute (..)
+  , TonWalletCard (..)
+  , TonWalletCardSticker (..)
+  , TonWalletTransfer (..)
   , TransactionPartner (..)
   , TransactionPartnerAffiliateProgram (..)
   , TransactionPartnerChat (..)
@@ -415,10 +433,18 @@ module Telegram.Bot.Types
   , WebAppData (..)
   , WebAppInfo (..)
   , WebhookInfo (..)
+  , Widget (..)
+  , WidgetQuery (..)
+  , WidgetQueryType (..)
+  , WidgetQueryTypeData (..)
+  , WidgetQueryTypeSentTransaction (..)
+  , WidgetQueryTypeSignData (..)
+  , WidgetQueryWallet (..)
   , WriteAccessAllowed (..)
   , mkAcceptedGiftTypes
   , mkAffiliateInfo
   , mkAnimation
+  , mkAreaPosition
   , mkAudio
   , mkBackgroundFillFreeformGradient
   , mkBackgroundFillGradient
@@ -475,6 +501,10 @@ module Telegram.Bot.Types
   , mkChatOwnerLeft
   , mkChatPermissions
   , mkChatPhoto
+  , mkChatShareThemeBackdrop
+  , mkChatShareThemeBackdrops
+  , mkChatShareThemeEmoji
+  , mkChatShareThemeUniqueGift
   , mkChatShared
   , mkChecklist
   , mkChecklistTask
@@ -492,6 +522,8 @@ module Telegram.Bot.Types
   , mkDirectMessagesTopic
   , mkDisabledButton
   , mkDocument
+  , mkEmojiTypeCustomEmoji
+  , mkEmojiTypeEmoji
   , mkEncryptedCredentials
   , mkEncryptedPassportElement
   , mkEphemeralMessageParameters
@@ -590,11 +622,13 @@ module Telegram.Bot.Types
   , mkInputRichMessage
   , mkInputRichMessageContent
   , mkInputRichMessageMedia
+  , mkInputSharedWidgetMessageContent
   , mkInputSticker
   , mkInputStoryContentPhoto
   , mkInputStoryContentVideo
   , mkInputTextMessageContent
   , mkInputVenueMessageContent
+  , mkInputWidgetMessageContent
   , mkInvoice
   , mkKeyboardButton
   , mkKeyboardButtonPollType
@@ -636,6 +670,7 @@ module Telegram.Bot.Types
   , mkPaidMediaPurchased
   , mkPaidMediaVideo
   , mkPaidMessagePriceChanged
+  , mkPaidMessagesWaived
   , mkPassportData
   , mkPassportElementErrorDataField
   , mkPassportElementErrorFile
@@ -723,11 +758,13 @@ module Telegram.Bot.Types
   , mkRichTextSubscript
   , mkRichTextSuperscript
   , mkRichTextTextMention
+  , mkRichTextTonAddress
   , mkRichTextUnderline
   , mkRichTextUrl
   , mkSentGuestMessage
   , mkSentWebAppMessage
   , mkSharedUser
+  , mkSharedWidgetQuery
   , mkShippingAddress
   , mkShippingOption
   , mkShippingQuery
@@ -738,7 +775,6 @@ module Telegram.Bot.Types
   , mkStickerSet
   , mkStory
   , mkStoryArea
-  , mkStoryAreaPosition
   , mkStoryAreaTypeLink
   , mkStoryAreaTypeLocation
   , mkStoryAreaTypeSuggestedReaction
@@ -755,6 +791,11 @@ module Telegram.Bot.Types
   , mkSuggestedPostRefunded
   , mkSwitchInlineQueryChosenChat
   , mkTextQuote
+  , mkTonNft
+  , mkTonNftAttribute
+  , mkTonWalletCard
+  , mkTonWalletCardSticker
+  , mkTonWalletTransfer
   , mkTransactionPartnerAffiliateProgram
   , mkTransactionPartnerChat
   , mkTransactionPartnerFragment
@@ -788,12 +829,19 @@ module Telegram.Bot.Types
   , mkWebAppData
   , mkWebAppInfo
   , mkWebhookInfo
+  , mkWidget
+  , mkWidgetQuery
+  , mkWidgetQueryTypeData
+  , mkWidgetQueryTypeSentTransaction
+  , mkWidgetQueryTypeSignData
+  , mkWidgetQueryWallet
   , mkWriteAccessAllowed
   ) where
 
 import Telegram.Bot.Internal.Group.AcceptedGiftTypes (AcceptedGiftTypes (..), mkAcceptedGiftTypes)
 import Telegram.Bot.Internal.Group.AffiliateInfo (AffiliateInfo (..), mkAffiliateInfo)
 import Telegram.Bot.Internal.Group.Animation (Animation (..), mkAnimation)
+import Telegram.Bot.Internal.Group.AreaPosition (AreaPosition (..), mkAreaPosition)
 import Telegram.Bot.Internal.Group.Audio (Audio (..), mkAudio)
 import Telegram.Bot.Internal.Group.BackgroundFill (BackgroundFill (..))
 import Telegram.Bot.Internal.Group.BackgroundFillFreeformGradient (BackgroundFillFreeformGradient (..), mkBackgroundFillFreeformGradient)
@@ -855,6 +903,11 @@ import Telegram.Bot.Internal.Group.ChatOwnerChanged (ChatOwnerChanged (..), mkCh
 import Telegram.Bot.Internal.Group.ChatOwnerLeft (ChatOwnerLeft (..), mkChatOwnerLeft)
 import Telegram.Bot.Internal.Group.ChatPermissions (ChatPermissions (..), mkChatPermissions)
 import Telegram.Bot.Internal.Group.ChatPhoto (ChatPhoto (..), mkChatPhoto)
+import Telegram.Bot.Internal.Group.ChatShareTheme (ChatShareTheme (..))
+import Telegram.Bot.Internal.Group.ChatShareThemeBackdrop (ChatShareThemeBackdrop (..), mkChatShareThemeBackdrop)
+import Telegram.Bot.Internal.Group.ChatShareThemeBackdrops (ChatShareThemeBackdrops (..), mkChatShareThemeBackdrops)
+import Telegram.Bot.Internal.Group.ChatShareThemeEmoji (ChatShareThemeEmoji (..), mkChatShareThemeEmoji)
+import Telegram.Bot.Internal.Group.ChatShareThemeUniqueGift (ChatShareThemeUniqueGift (..), mkChatShareThemeUniqueGift)
 import Telegram.Bot.Internal.Group.ChatShared (ChatShared (..), mkChatShared)
 import Telegram.Bot.Internal.Group.Checklist (Checklist (..), mkChecklist)
 import Telegram.Bot.Internal.Group.ChecklistTask (ChecklistTask (..), mkChecklistTask)
@@ -871,6 +924,9 @@ import Telegram.Bot.Internal.Group.DirectMessagePriceChanged (DirectMessagePrice
 import Telegram.Bot.Internal.Group.DirectMessagesTopic (DirectMessagesTopic (..), mkDirectMessagesTopic)
 import Telegram.Bot.Internal.Group.DisabledButton (DisabledButton (..), mkDisabledButton)
 import Telegram.Bot.Internal.Group.Document (Document (..), mkDocument)
+import Telegram.Bot.Internal.Group.EmojiType (EmojiType (..))
+import Telegram.Bot.Internal.Group.EmojiTypeCustomEmoji (EmojiTypeCustomEmoji (..), mkEmojiTypeCustomEmoji)
+import Telegram.Bot.Internal.Group.EmojiTypeEmoji (EmojiTypeEmoji (..), mkEmojiTypeEmoji)
 import Telegram.Bot.Internal.Group.EncryptedCredentials (EncryptedCredentials (..), mkEncryptedCredentials)
 import Telegram.Bot.Internal.Group.EncryptedPassportElement (EncryptedPassportElement (..), mkEncryptedPassportElement)
 import Telegram.Bot.Internal.Group.EphemeralMessageParameters (EphemeralMessageParameters (..), mkEphemeralMessageParameters)
@@ -970,12 +1026,14 @@ import Telegram.Bot.Internal.Group.InputRichBlockVoiceNote (InputRichBlockVoiceN
 import Telegram.Bot.Internal.Group.InputRichMessage (InputRichMessage (..), mkInputRichMessage)
 import Telegram.Bot.Internal.Group.InputRichMessageContent (InputRichMessageContent (..), mkInputRichMessageContent)
 import Telegram.Bot.Internal.Group.InputRichMessageMedia (InputRichMessageMedia (..), mkInputRichMessageMedia)
+import Telegram.Bot.Internal.Group.InputSharedWidgetMessageContent (InputSharedWidgetMessageContent (..), mkInputSharedWidgetMessageContent)
 import Telegram.Bot.Internal.Group.InputSticker (InputSticker (..), mkInputSticker)
 import Telegram.Bot.Internal.Group.InputStoryContent (InputStoryContent (..))
 import Telegram.Bot.Internal.Group.InputStoryContentPhoto (InputStoryContentPhoto (..), mkInputStoryContentPhoto)
 import Telegram.Bot.Internal.Group.InputStoryContentVideo (InputStoryContentVideo (..), mkInputStoryContentVideo)
 import Telegram.Bot.Internal.Group.InputTextMessageContent (InputTextMessageContent (..), mkInputTextMessageContent)
 import Telegram.Bot.Internal.Group.InputVenueMessageContent (InputVenueMessageContent (..), mkInputVenueMessageContent)
+import Telegram.Bot.Internal.Group.InputWidgetMessageContent (InputWidgetMessageContent (..), mkInputWidgetMessageContent)
 import Telegram.Bot.Internal.Group.IntegerOrString (IntegerOrString (..))
 import Telegram.Bot.Internal.Group.Invoice (Invoice (..), mkInvoice)
 import Telegram.Bot.Internal.Group.KeyboardButton (KeyboardButton (..), mkKeyboardButton)
@@ -1023,6 +1081,7 @@ import Telegram.Bot.Internal.Group.PaidMediaPreview (PaidMediaPreview (..), mkPa
 import Telegram.Bot.Internal.Group.PaidMediaPurchased (PaidMediaPurchased (..), mkPaidMediaPurchased)
 import Telegram.Bot.Internal.Group.PaidMediaVideo (PaidMediaVideo (..), mkPaidMediaVideo)
 import Telegram.Bot.Internal.Group.PaidMessagePriceChanged (PaidMessagePriceChanged (..), mkPaidMessagePriceChanged)
+import Telegram.Bot.Internal.Group.PaidMessagesWaived (PaidMessagesWaived (..), mkPaidMessagesWaived)
 import Telegram.Bot.Internal.Group.PassportData (PassportData (..), mkPassportData)
 import Telegram.Bot.Internal.Group.PassportElementError (PassportElementError (..))
 import Telegram.Bot.Internal.Group.PassportElementErrorDataField (PassportElementErrorDataField (..), mkPassportElementErrorDataField)
@@ -1082,7 +1141,7 @@ import Telegram.Bot.Internal.Group.RichBlockThinking (RichBlockThinking (..), mk
 import Telegram.Bot.Internal.Group.RichBlockVideo (RichBlockVideo (..), mkRichBlockVideo)
 import Telegram.Bot.Internal.Group.RichBlockVoiceNote (RichBlockVoiceNote (..), mkRichBlockVoiceNote)
 import Telegram.Bot.Internal.Group.RichMessage (RichMessage (..), mkRichMessage)
-import Telegram.Bot.Internal.Group.RichMessageButton (RichMessageButton (..), RichText (..), RichTextAnchorLink (..), RichTextBankCardNumber (..), RichTextBold (..), RichTextBotCommand (..), RichTextButton (..), RichTextCashtag (..), RichTextCode (..), RichTextDateTime (..), RichTextEmailAddress (..), RichTextHashtag (..), RichTextItalic (..), RichTextMarked (..), RichTextMention (..), RichTextPhoneNumber (..), RichTextReference (..), RichTextReferenceLink (..), RichTextSpoiler (..), RichTextStrikethrough (..), RichTextSubscript (..), RichTextSuperscript (..), RichTextTextMention (..), RichTextUnderline (..), RichTextUrl (..), mkRichMessageButton, mkRichTextAnchorLink, mkRichTextBankCardNumber, mkRichTextBold, mkRichTextBotCommand, mkRichTextButton, mkRichTextCashtag, mkRichTextCode, mkRichTextDateTime, mkRichTextEmailAddress, mkRichTextHashtag, mkRichTextItalic, mkRichTextMarked, mkRichTextMention, mkRichTextPhoneNumber, mkRichTextReference, mkRichTextReferenceLink, mkRichTextSpoiler, mkRichTextStrikethrough, mkRichTextSubscript, mkRichTextSuperscript, mkRichTextTextMention, mkRichTextUnderline, mkRichTextUrl)
+import Telegram.Bot.Internal.Group.RichMessageButton (RichMessageButton (..), RichText (..), RichTextAnchorLink (..), RichTextBankCardNumber (..), RichTextBold (..), RichTextBotCommand (..), RichTextButton (..), RichTextCashtag (..), RichTextCode (..), RichTextDateTime (..), RichTextEmailAddress (..), RichTextHashtag (..), RichTextItalic (..), RichTextMarked (..), RichTextMention (..), RichTextPhoneNumber (..), RichTextReference (..), RichTextReferenceLink (..), RichTextSpoiler (..), RichTextStrikethrough (..), RichTextSubscript (..), RichTextSuperscript (..), RichTextTextMention (..), RichTextTonAddress (..), RichTextUnderline (..), RichTextUrl (..), mkRichMessageButton, mkRichTextAnchorLink, mkRichTextBankCardNumber, mkRichTextBold, mkRichTextBotCommand, mkRichTextButton, mkRichTextCashtag, mkRichTextCode, mkRichTextDateTime, mkRichTextEmailAddress, mkRichTextHashtag, mkRichTextItalic, mkRichTextMarked, mkRichTextMention, mkRichTextPhoneNumber, mkRichTextReference, mkRichTextReferenceLink, mkRichTextSpoiler, mkRichTextStrikethrough, mkRichTextSubscript, mkRichTextSuperscript, mkRichTextTextMention, mkRichTextTonAddress, mkRichTextUnderline, mkRichTextUrl)
 import Telegram.Bot.Internal.Group.RichMessageMedia (RichMessageMedia (..))
 import Telegram.Bot.Internal.Group.RichTextAnchor (RichTextAnchor (..), mkRichTextAnchor)
 import Telegram.Bot.Internal.Group.RichTextCustomEmoji (RichTextCustomEmoji (..), mkRichTextCustomEmoji)
@@ -1090,6 +1149,7 @@ import Telegram.Bot.Internal.Group.RichTextMathematicalExpression (RichTextMathe
 import Telegram.Bot.Internal.Group.SentGuestMessage (SentGuestMessage (..), mkSentGuestMessage)
 import Telegram.Bot.Internal.Group.SentWebAppMessage (SentWebAppMessage (..), mkSentWebAppMessage)
 import Telegram.Bot.Internal.Group.SharedUser (SharedUser (..), mkSharedUser)
+import Telegram.Bot.Internal.Group.SharedWidgetQuery (SharedWidgetQuery (..), mkSharedWidgetQuery)
 import Telegram.Bot.Internal.Group.ShippingAddress (ShippingAddress (..), mkShippingAddress)
 import Telegram.Bot.Internal.Group.ShippingOption (ShippingOption (..), mkShippingOption)
 import Telegram.Bot.Internal.Group.ShippingQuery (ShippingQuery (..), mkShippingQuery)
@@ -1100,7 +1160,6 @@ import Telegram.Bot.Internal.Group.Sticker (Sticker (..), mkSticker)
 import Telegram.Bot.Internal.Group.StickerSet (StickerSet (..), mkStickerSet)
 import Telegram.Bot.Internal.Group.Story (Story (..), mkStory)
 import Telegram.Bot.Internal.Group.StoryArea (StoryArea (..), mkStoryArea)
-import Telegram.Bot.Internal.Group.StoryAreaPosition (StoryAreaPosition (..), mkStoryAreaPosition)
 import Telegram.Bot.Internal.Group.StoryAreaType (StoryAreaType (..))
 import Telegram.Bot.Internal.Group.StoryAreaTypeLink (StoryAreaTypeLink (..), mkStoryAreaTypeLink)
 import Telegram.Bot.Internal.Group.StoryAreaTypeLocation (StoryAreaTypeLocation (..), mkStoryAreaTypeLocation)
@@ -1113,6 +1172,11 @@ import Telegram.Bot.Internal.Group.SuggestedPostParameters (SuggestedPostParamet
 import Telegram.Bot.Internal.Group.SuggestedPostPrice (SuggestedPostPrice (..), mkSuggestedPostPrice)
 import Telegram.Bot.Internal.Group.SwitchInlineQueryChosenChat (SwitchInlineQueryChosenChat (..), mkSwitchInlineQueryChosenChat)
 import Telegram.Bot.Internal.Group.TextQuote (TextQuote (..), mkTextQuote)
+import Telegram.Bot.Internal.Group.TonNft (TonNft (..), mkTonNft)
+import Telegram.Bot.Internal.Group.TonNftAttribute (TonNftAttribute (..), mkTonNftAttribute)
+import Telegram.Bot.Internal.Group.TonWalletCard (TonWalletCard (..), mkTonWalletCard)
+import Telegram.Bot.Internal.Group.TonWalletCardSticker (TonWalletCardSticker (..), mkTonWalletCardSticker)
+import Telegram.Bot.Internal.Group.TonWalletTransfer (TonWalletTransfer (..), mkTonWalletTransfer)
 import Telegram.Bot.Internal.Group.TransactionPartner (TransactionPartner (..))
 import Telegram.Bot.Internal.Group.TransactionPartnerAffiliateProgram (TransactionPartnerAffiliateProgram (..), mkTransactionPartnerAffiliateProgram)
 import Telegram.Bot.Internal.Group.TransactionPartnerChat (TransactionPartnerChat (..), mkTransactionPartnerChat)
@@ -1147,6 +1211,13 @@ import Telegram.Bot.Internal.Group.Voice (Voice (..), mkVoice)
 import Telegram.Bot.Internal.Group.WebAppData (WebAppData (..), mkWebAppData)
 import Telegram.Bot.Internal.Group.WebAppInfo (WebAppInfo (..), mkWebAppInfo)
 import Telegram.Bot.Internal.Group.WebhookInfo (WebhookInfo (..), mkWebhookInfo)
+import Telegram.Bot.Internal.Group.Widget (Widget (..), mkWidget)
+import Telegram.Bot.Internal.Group.WidgetQuery (WidgetQuery (..), mkWidgetQuery)
+import Telegram.Bot.Internal.Group.WidgetQueryType (WidgetQueryType (..))
+import Telegram.Bot.Internal.Group.WidgetQueryTypeData (WidgetQueryTypeData (..), mkWidgetQueryTypeData)
+import Telegram.Bot.Internal.Group.WidgetQueryTypeSentTransaction (WidgetQueryTypeSentTransaction (..), mkWidgetQueryTypeSentTransaction)
+import Telegram.Bot.Internal.Group.WidgetQueryTypeSignData (WidgetQueryTypeSignData (..), mkWidgetQueryTypeSignData)
+import Telegram.Bot.Internal.Group.WidgetQueryWallet (WidgetQueryWallet (..), mkWidgetQueryWallet)
 import Telegram.Bot.Internal.Group.WriteAccessAllowed (WriteAccessAllowed (..), mkWriteAccessAllowed)
 import Telegram.Bot.Support (InputFile (..), TrueValue (..), UploadSource (..))
 

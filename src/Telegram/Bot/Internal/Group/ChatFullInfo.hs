@@ -32,9 +32,11 @@ import Telegram.Bot.Internal.Group.Chat (Chat)
 import Telegram.Bot.Internal.Group.ChatLocation (ChatLocation)
 import Telegram.Bot.Internal.Group.ChatPermissions (ChatPermissions)
 import Telegram.Bot.Internal.Group.ChatPhoto (ChatPhoto)
+import Telegram.Bot.Internal.Group.ChatShareTheme (ChatShareTheme)
 import Telegram.Bot.Internal.Group.ChecklistTasksAdded (Message)
 import Telegram.Bot.Internal.Group.Community (Community)
 import Telegram.Bot.Internal.Group.ReactionType (ReactionType)
+import Telegram.Bot.Internal.Group.TonWalletCard (TonWalletCard)
 import Telegram.Bot.Internal.Group.UniqueGiftColors (UniqueGiftColors)
 import Telegram.Bot.Internal.Group.User (User)
 import Telegram.Bot.Internal.Group.UserRating (UserRating)
@@ -305,6 +307,16 @@ data ChatFullInfo = MkChatFullInfo
     -- Wire key: @community@.
     -- Omitted from an encoded request when it is @Nothing@.
     community :: Maybe Community
+  , -- | Optional. For private chats, the TON wallet card of the user, which is shown on their profile page
+    --
+    -- Wire key: @ton_wallet_card@.
+    -- Omitted from an encoded request when it is @Nothing@.
+    ton_wallet_card :: Maybe TonWalletCard
+  , -- | Optional. For private chats, supergroups and channels, the theme of the screen for sharing a link to the user or the chat; omitted if the default theme is used
+    --
+    -- Wire key: @share_theme@.
+    -- Omitted from an encoded request when it is @Nothing@.
+    share_theme :: Maybe ChatShareTheme
   }
   deriving stock (Eq, Show)
 
@@ -368,6 +380,8 @@ mkChatFullInfo arg0 arg1 arg2 arg3 arg4 =
     , paid_message_star_count = Nothing
     , guard_bot = Nothing
     , community = Nothing
+    , ton_wallet_card = Nothing
+    , share_theme = Nothing
     }
 
 instance FromJSON ChatFullInfo where
@@ -426,6 +440,8 @@ instance FromJSON ChatFullInfo where
       field_50 <- optionalWith obj "paid_message_star_count" parseInt64
       field_51 <- optionalWith obj "guard_bot" parseJSON
       field_52 <- optionalWith obj "community" parseJSON
+      field_53 <- optionalWith obj "ton_wallet_card" parseJSON
+      field_54 <- optionalWith obj "share_theme" parseJSON
       pure
         MkChatFullInfo
           { id = field_0
@@ -481,6 +497,8 @@ instance FromJSON ChatFullInfo where
           , paid_message_star_count = field_50
           , guard_bot = field_51
           , community = field_52
+          , ton_wallet_card = field_53
+          , share_theme = field_54
           }
 
 instance ToJSON ChatFullInfo where
@@ -540,6 +558,8 @@ instance ToJSON ChatFullInfo where
           , jsonOptional "paid_message_star_count" x.paid_message_star_count
           , jsonOptional "guard_bot" x.guard_bot
           , jsonOptional "community" x.community
+          , jsonOptional "ton_wallet_card" x.ton_wallet_card
+          , jsonOptional "share_theme" x.share_theme
           ]
       )
   toEncoding = toEncoding . toJSON

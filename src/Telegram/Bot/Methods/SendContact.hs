@@ -25,7 +25,7 @@ import Telegram.Bot.Internal.Group.ChecklistTasksAdded (Message)
 import Telegram.Bot.Internal.Group.EphemeralMessageParameters (EphemeralMessageParameters)
 import Telegram.Bot.Internal.Group.IntegerOrString (IntegerOrString)
 import Telegram.Bot.Internal.Group.ReplyMarkup (ReplyMarkup)
-import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters)
+import Telegram.Bot.Internal.Group.ReplyParameters (ReplyParameters, planReplyParameters)
 import Telegram.Bot.Internal.Group.SuggestedPostParameters (SuggestedPostParameters)
 import Telegram.Bot.Support (Method (..), encodeJson, planRequestBody, planned, plannedMaybe)
 
@@ -44,10 +44,11 @@ data SendContact = MkSendContact
     -- Wire key: @business_connection_id@.
     -- Omitted from an encoded request when it is @Nothing@.
     business_connection_id :: Maybe Text
-  , -- | Unique identifier for the target chat or username of the target bot, supergroup or channel in the format \@username
+  , -- | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format \@username; required unless the message is sent as an ephemeral reply to a callback query
     --
     -- Wire key: @chat_id@.
-    chat_id :: IntegerOrString
+    -- Omitted from an encoded request when it is @Nothing@.
+    chat_id :: Maybe IntegerOrString
   , -- | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
     --
     -- Wire key: @message_thread_id@.
@@ -127,16 +128,16 @@ data SendContact = MkSendContact
 --
 -- Every optional field starts absent, every optional true-flag starts
 -- false, and raw additional parameters start empty.
-mkSendContact :: IntegerOrString -> Text -> Text -> SendContact
-mkSendContact arg0 arg1 arg2 =
+mkSendContact :: Text -> Text -> SendContact
+mkSendContact arg0 arg1 =
   MkSendContact
     { business_connection_id = Nothing
-    , chat_id = arg0
+    , chat_id = Nothing
     , message_thread_id = Nothing
     , direct_messages_topic_id = Nothing
     , ephemeral_message_parameters = Nothing
-    , phone_number = arg1
-    , first_name = arg2
+    , phone_number = arg0
+    , first_name = arg1
     , last_name = Nothing
     , vcard = Nothing
     , disable_notification = Nothing
@@ -174,7 +175,7 @@ instance Method SendContact where
       ]
       ( concat
           [ plannedMaybe "business_connection_id" x.business_connection_id encodeJson
-          , planned "chat_id" (encodeJson x.chat_id)
+          , plannedMaybe "chat_id" x.chat_id encodeJson
           , plannedMaybe "message_thread_id" x.message_thread_id encodeJson
           , plannedMaybe "direct_messages_topic_id" x.direct_messages_topic_id encodeJson
           , plannedMaybe "ephemeral_message_parameters" x.ephemeral_message_parameters encodeJson
@@ -187,7 +188,7 @@ instance Method SendContact where
           , plannedMaybe "allow_paid_broadcast" x.allow_paid_broadcast encodeJson
           , plannedMaybe "message_effect_id" x.message_effect_id encodeJson
           , plannedMaybe "suggested_post_parameters" x.suggested_post_parameters encodeJson
-          , plannedMaybe "reply_parameters" x.reply_parameters encodeJson
+          , plannedMaybe "reply_parameters" x.reply_parameters planReplyParameters
           , plannedMaybe "reply_markup" x.reply_markup encodeJson
           ]
       )

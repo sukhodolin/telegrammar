@@ -38,6 +38,7 @@ module Telegram.Bot.Internal.Group.RichMessageButton
   , RichTextSubscript (..)
   , RichTextSuperscript (..)
   , RichTextTextMention (..)
+  , RichTextTonAddress (..)
   , RichTextUnderline (..)
   , RichTextUrl (..)
   , mkRichMessageButton
@@ -62,6 +63,7 @@ module Telegram.Bot.Internal.Group.RichMessageButton
   , mkRichTextSubscript
   , mkRichTextSuperscript
   , mkRichTextTextMention
+  , mkRichTextTonAddress
   , mkRichTextUnderline
   , mkRichTextUrl
   ) where
@@ -228,6 +230,7 @@ instance ToJSON RichMessageButton where
 -- \- RichTextEmailAddress
 -- \- RichTextPhoneNumber
 -- \- RichTextBankCardNumber
+-- \- RichTextTonAddress
 -- \- RichTextMention
 -- \- RichTextHashtag
 -- \- RichTextCashtag
@@ -267,6 +270,7 @@ data RichText
   | RichTextViaRichTextSubscript RichTextSubscript
   | RichTextViaRichTextSuperscript RichTextSuperscript
   | RichTextViaRichTextTextMention RichTextTextMention
+  | RichTextViaRichTextTonAddress RichTextTonAddress
   | RichTextViaRichTextUnderline RichTextUnderline
   | RichTextViaRichTextUrl RichTextUrl
   | -- | A value this decoder does not recognize, preserved verbatim so
@@ -331,6 +335,8 @@ instance FromJSON RichText where
           RichTextViaRichTextSuperscript <$> parseJSON value_
         "text_mention" ->
           RichTextViaRichTextTextMention <$> parseJSON value_
+        "ton_address" ->
+          RichTextViaRichTextTonAddress <$> parseJSON value_
         "underline" ->
           RichTextViaRichTextUnderline <$> parseJSON value_
         "url" ->
@@ -367,6 +373,7 @@ instance ToJSON RichText where
     RichTextViaRichTextSubscript member_ -> toJSON member_
     RichTextViaRichTextSuperscript member_ -> toJSON member_
     RichTextViaRichTextTextMention member_ -> toJSON member_
+    RichTextViaRichTextTonAddress member_ -> toJSON member_
     RichTextViaRichTextUnderline member_ -> toJSON member_
     RichTextViaRichTextUrl member_ -> toJSON member_
     RichTextUnknown raw_ -> raw_
@@ -1396,6 +1403,58 @@ instance ToJSON RichTextTextMention where
           [ jsonLiteral "type" (String "text_mention")
           , jsonField "text" x.text
           , jsonField "user" x.user
+          ]
+      )
+  toEncoding = toEncoding . toJSON
+
+-- | An address in the TON blockchain.
+--
+-- Source: <https://core.telegram.org/bots/api#richtexttonaddress>.
+-- Codec directions: decoded from responses, encoded into requests.
+--
+-- Supplied constants: @type@ = @"ton_address"@.
+data RichTextTonAddress = MkRichTextTonAddress
+  { -- | Text of the address
+    --
+    -- Wire key: @text@.
+    text :: RichText
+  , -- | The address
+    --
+    -- Wire key: @address@.
+    address :: Text
+  }
+  deriving stock (Eq, Show)
+
+-- | Initialize a 'RichTextTonAddress' from its required fields.
+--
+-- Every optional field starts absent, every optional true-flag starts
+-- false, and raw additional parameters start empty.
+mkRichTextTonAddress :: RichText -> Text -> RichTextTonAddress
+mkRichTextTonAddress arg0 arg1 =
+  MkRichTextTonAddress
+    { text = arg0
+    , address = arg1
+    }
+
+instance FromJSON RichTextTonAddress where
+  parseJSON = withObject "RichTextTonAddress" $ \obj ->
+    do
+      checkStringConstant obj "type" "ton_address"
+      field_1 <- requiredWith obj "text" parseJSON
+      field_2 <- requiredWith obj "address" parseJSON
+      pure
+        MkRichTextTonAddress
+          { text = field_1
+          , address = field_2
+          }
+
+instance ToJSON RichTextTonAddress where
+  toJSON x =
+    jsonObject
+      ( concat
+          [ jsonLiteral "type" (String "ton_address")
+          , jsonField "text" x.text
+          , jsonField "address" x.address
           ]
       )
   toEncoding = toEncoding . toJSON

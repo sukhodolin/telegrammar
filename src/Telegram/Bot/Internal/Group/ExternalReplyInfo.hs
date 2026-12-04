@@ -45,6 +45,7 @@ import Telegram.Bot.Internal.Group.Venue (Venue)
 import Telegram.Bot.Internal.Group.Video (Video)
 import Telegram.Bot.Internal.Group.VideoNote (VideoNote)
 import Telegram.Bot.Internal.Group.Voice (Voice)
+import Telegram.Bot.Internal.Group.Widget (Widget)
 import Telegram.Bot.Support (jsonField, jsonFlag, jsonObject, jsonOptional, optionalTrueFlag, optionalWith, parseInt64, parseList, requiredWith)
 
 -- | This object contains information about a message that is being replied to, which may come from another chat or forum topic.
@@ -126,6 +127,11 @@ data ExternalReplyInfo = MkExternalReplyInfo
     -- Wire key: @voice@.
     -- Omitted from an encoded request when it is @Nothing@.
     voice :: Maybe Voice
+  , -- | Optional. Message is an HTML widget, information about the widget
+    --
+    -- Wire key: @widget@.
+    -- Omitted from an encoded request when it is @Nothing@.
+    widget :: Maybe Widget
   , -- | Optional. True, if the message media is covered by a spoiler animation
     --
     -- Wire key: @has_media_spoiler@.
@@ -206,6 +212,7 @@ mkExternalReplyInfo arg0 =
     , video = Nothing
     , video_note = Nothing
     , voice = Nothing
+    , widget = Nothing
     , has_media_spoiler = False
     , checklist = Nothing
     , contact = Nothing
@@ -237,17 +244,18 @@ instance FromJSON ExternalReplyInfo where
       field_12 <- optionalWith obj "video" parseJSON
       field_13 <- optionalWith obj "video_note" parseJSON
       field_14 <- optionalWith obj "voice" parseJSON
-      field_15 <- optionalTrueFlag obj "has_media_spoiler"
-      field_16 <- optionalWith obj "checklist" parseJSON
-      field_17 <- optionalWith obj "contact" parseJSON
-      field_18 <- optionalWith obj "dice" parseJSON
-      field_19 <- optionalWith obj "game" parseJSON
-      field_20 <- optionalWith obj "giveaway" parseJSON
-      field_21 <- optionalWith obj "giveaway_winners" parseJSON
-      field_22 <- optionalWith obj "invoice" parseJSON
-      field_23 <- optionalWith obj "location" parseJSON
-      field_24 <- optionalWith obj "poll" parseJSON
-      field_25 <- optionalWith obj "venue" parseJSON
+      field_15 <- optionalWith obj "widget" parseJSON
+      field_16 <- optionalTrueFlag obj "has_media_spoiler"
+      field_17 <- optionalWith obj "checklist" parseJSON
+      field_18 <- optionalWith obj "contact" parseJSON
+      field_19 <- optionalWith obj "dice" parseJSON
+      field_20 <- optionalWith obj "game" parseJSON
+      field_21 <- optionalWith obj "giveaway" parseJSON
+      field_22 <- optionalWith obj "giveaway_winners" parseJSON
+      field_23 <- optionalWith obj "invoice" parseJSON
+      field_24 <- optionalWith obj "location" parseJSON
+      field_25 <- optionalWith obj "poll" parseJSON
+      field_26 <- optionalWith obj "venue" parseJSON
       pure
         MkExternalReplyInfo
           { origin = field_0
@@ -265,17 +273,18 @@ instance FromJSON ExternalReplyInfo where
           , video = field_12
           , video_note = field_13
           , voice = field_14
-          , has_media_spoiler = field_15
-          , checklist = field_16
-          , contact = field_17
-          , dice = field_18
-          , game = field_19
-          , giveaway = field_20
-          , giveaway_winners = field_21
-          , invoice = field_22
-          , location = field_23
-          , poll = field_24
-          , venue = field_25
+          , widget = field_15
+          , has_media_spoiler = field_16
+          , checklist = field_17
+          , contact = field_18
+          , dice = field_19
+          , game = field_20
+          , giveaway = field_21
+          , giveaway_winners = field_22
+          , invoice = field_23
+          , location = field_24
+          , poll = field_25
+          , venue = field_26
           }
 
 instance ToJSON ExternalReplyInfo where
@@ -297,6 +306,7 @@ instance ToJSON ExternalReplyInfo where
           , jsonOptional "video" x.video
           , jsonOptional "video_note" x.video_note
           , jsonOptional "voice" x.voice
+          , jsonOptional "widget" x.widget
           , jsonFlag "has_media_spoiler" x.has_media_spoiler
           , jsonOptional "checklist" x.checklist
           , jsonOptional "contact" x.contact
