@@ -51,7 +51,7 @@ data InlineQuery = MkInlineQuery
     -- Wire key: @chat_type@.
     -- Omitted from an encoded request when it is @Nothing@.
     chat_type :: Maybe Text
-  , -- | Optional. Sender location, only for bots that request user location
+  , -- | Optional. Sender location, only for bots that enabled user location requests via \@BotFather or using the parameter needs_inline_query_location of the method setMySettings
     --
     -- Wire key: @location@.
     -- Omitted from an encoded request when it is @Nothing@.

@@ -19,12 +19,14 @@ module Telegram.Bot.Internal.Group.RichBlock
   , RichBlockBlockQuotation (..)
   , RichBlockCollage (..)
   , RichBlockDetails (..)
+  , RichBlockExpandableBlockQuotation (..)
   , RichBlockList (..)
   , RichBlockListItem (..)
   , RichBlockSlideshow (..)
   , mkRichBlockBlockQuotation
   , mkRichBlockCollage
   , mkRichBlockDetails
+  , mkRichBlockExpandableBlockQuotation
   , mkRichBlockList
   , mkRichBlockListItem
   , mkRichBlockSlideshow
@@ -40,7 +42,6 @@ import Telegram.Bot.Internal.Group.RichBlockButtons (RichBlockButtons)
 import Telegram.Bot.Internal.Group.RichBlockCaption (RichBlockCaption)
 import Telegram.Bot.Internal.Group.RichBlockDivider (RichBlockDivider)
 import Telegram.Bot.Internal.Group.RichBlockDocument (RichBlockDocument)
-import Telegram.Bot.Internal.Group.RichBlockExpandableBlockQuotation (RichBlockExpandableBlockQuotation)
 import Telegram.Bot.Internal.Group.RichBlockFooter (RichBlockFooter)
 import Telegram.Bot.Internal.Group.RichBlockMap (RichBlockMap)
 import Telegram.Bot.Internal.Group.RichBlockMathematicalExpression (RichBlockMathematicalExpression)
@@ -360,6 +361,59 @@ instance ToJSON RichBlockDetails where
           , jsonField "summary" x.summary
           , jsonField "blocks" x.blocks
           , jsonFlag "is_open" x.is_open
+          ]
+      )
+  toEncoding = toEncoding . toJSON
+
+-- | A block quotation, corresponding to the HTML tag \<blockquote\> with custom attribute \"expandable\".
+--
+-- Source: <https://core.telegram.org/bots/api#richblockexpandableblockquotation>.
+-- Codec directions: decoded from responses, encoded into requests.
+--
+-- Supplied constants: @type@ = @"expandable_blockquote"@.
+data RichBlockExpandableBlockQuotation = MkRichBlockExpandableBlockQuotation
+  { -- | Content of the block
+    --
+    -- Wire key: @blocks@.
+    blocks :: [RichBlock]
+  , -- | Optional. Credit of the block
+    --
+    -- Wire key: @credit@.
+    -- Omitted from an encoded request when it is @Nothing@.
+    credit :: Maybe RichText
+  }
+  deriving stock (Eq, Show)
+
+-- | Initialize a 'RichBlockExpandableBlockQuotation' from its required fields.
+--
+-- Every optional field starts absent, every optional true-flag starts
+-- false, and raw additional parameters start empty.
+mkRichBlockExpandableBlockQuotation :: [RichBlock] -> RichBlockExpandableBlockQuotation
+mkRichBlockExpandableBlockQuotation arg0 =
+  MkRichBlockExpandableBlockQuotation
+    { blocks = arg0
+    , credit = Nothing
+    }
+
+instance FromJSON RichBlockExpandableBlockQuotation where
+  parseJSON = withObject "RichBlockExpandableBlockQuotation" $ \obj ->
+    do
+      checkStringConstant obj "type" "expandable_blockquote"
+      field_1 <- requiredWith obj "blocks" (parseList parseJSON)
+      field_2 <- optionalWith obj "credit" parseJSON
+      pure
+        MkRichBlockExpandableBlockQuotation
+          { blocks = field_1
+          , credit = field_2
+          }
+
+instance ToJSON RichBlockExpandableBlockQuotation where
+  toJSON x =
+    jsonObject
+      ( concat
+          [ jsonLiteral "type" (String "expandable_blockquote")
+          , jsonField "blocks" x.blocks
+          , jsonOptional "credit" x.credit
           ]
       )
   toEncoding = toEncoding . toJSON

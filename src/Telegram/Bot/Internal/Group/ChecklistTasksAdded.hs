@@ -748,7 +748,7 @@ data Message = MkMessage
     -- Wire key: @connected_website@.
     -- Omitted from an encoded request when it is @Nothing@.
     connected_website :: Maybe Text
-  , -- | Optional. Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess
+  , -- | Optional. Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess, or the user was invited to the private chat with the bot by the owner of the bot
     --
     -- Wire key: @write_access_allowed@.
     -- Omitted from an encoded request when it is @Nothing@.

@@ -19,15 +19,15 @@ module Telegram.Bot.Methods.GetMe
   ) where
 
 import Data.Aeson (FromJSON (..), Object)
-import Telegram.Bot.Internal.Group.User (User)
+import Telegram.Bot.Internal.Group.BotFullInfo (BotFullInfo)
 import Telegram.Bot.Support (Method (..), planRequestBody)
 
--- | A simple method for testing your bot\'s authentication token. Requires no parameters. Returns basic information about the bot in form of a User object.
+-- | A simple method for testing your bot\'s authentication token. Requires no parameters. Returns information about the bot in form of a BotFullInfo object.
 --
 -- Wire method spelling: @getMe@.
 --
 -- Source: <https://core.telegram.org/bots/api#getme>.
--- Result: @User@.
+-- Result: @BotFullInfo@.
 -- Every request is planned through the checked planner, so an extra-key
 -- collision, a refused file source, or a documented local validator fails
 -- before any transport runs.
@@ -50,7 +50,7 @@ mkGetMe =
     }
 
 instance Method GetMe where
-  type Result GetMe = User
+  type Result GetMe = BotFullInfo
   methodName _ = "getMe"
   planRequest x =
     planRequestBody

@@ -19,12 +19,14 @@ module Telegram.Bot.Internal.Group.InputRichBlock
   , InputRichBlockBlockQuotation (..)
   , InputRichBlockCollage (..)
   , InputRichBlockDetails (..)
+  , InputRichBlockExpandableBlockQuotation (..)
   , InputRichBlockList (..)
   , InputRichBlockListItem (..)
   , InputRichBlockSlideshow (..)
   , mkInputRichBlockBlockQuotation
   , mkInputRichBlockCollage
   , mkInputRichBlockDetails
+  , mkInputRichBlockExpandableBlockQuotation
   , mkInputRichBlockList
   , mkInputRichBlockListItem
   , mkInputRichBlockSlideshow
@@ -32,6 +34,7 @@ module Telegram.Bot.Internal.Group.InputRichBlock
   , planInputRichBlockBlockQuotation
   , planInputRichBlockCollage
   , planInputRichBlockDetails
+  , planInputRichBlockExpandableBlockQuotation
   , planInputRichBlockList
   , planInputRichBlockListItem
   , planInputRichBlockSlideshow
@@ -46,7 +49,6 @@ import Telegram.Bot.Internal.Group.InputRichBlockAudio (InputRichBlockAudio, pla
 import Telegram.Bot.Internal.Group.InputRichBlockButtons (InputRichBlockButtons, planInputRichBlockButtons)
 import Telegram.Bot.Internal.Group.InputRichBlockDivider (InputRichBlockDivider)
 import Telegram.Bot.Internal.Group.InputRichBlockDocument (InputRichBlockDocument, planInputRichBlockDocument)
-import Telegram.Bot.Internal.Group.InputRichBlockExpandableBlockQuotation (InputRichBlockExpandableBlockQuotation)
 import Telegram.Bot.Internal.Group.InputRichBlockFooter (InputRichBlockFooter)
 import Telegram.Bot.Internal.Group.InputRichBlockMap (InputRichBlockMap)
 import Telegram.Bot.Internal.Group.InputRichBlockMathematicalExpression (InputRichBlockMathematicalExpression)
@@ -137,7 +139,7 @@ planInputRichBlock = \case
   InputRichBlockViaInputRichBlockDetails member_ -> planMember (planInputRichBlockDetails member_)
   InputRichBlockViaInputRichBlockDivider member_ -> planMember (encodeJson member_)
   InputRichBlockViaInputRichBlockDocument member_ -> planMember (planInputRichBlockDocument member_)
-  InputRichBlockViaInputRichBlockExpandableBlockQuotation member_ -> planMember (encodeJson member_)
+  InputRichBlockViaInputRichBlockExpandableBlockQuotation member_ -> planMember (planInputRichBlockExpandableBlockQuotation member_)
   InputRichBlockViaInputRichBlockFooter member_ -> planMember (encodeJson member_)
   InputRichBlockViaInputRichBlockList member_ -> planMember (planInputRichBlockList member_)
   InputRichBlockViaInputRichBlockMap member_ -> planMember (encodeJson member_)
@@ -295,6 +297,52 @@ planInputRichBlockDetails x =
         , planned "summary" (encodeJson x.summary)
         , planned "blocks" ((planList planInputRichBlock) x.blocks)
         , plannedFlag "is_open" x.is_open
+        ]
+    )
+
+-- | A block quotation, corresponding to the HTML tag \<blockquote\> with custom attribute \"expandable\".
+--
+-- Source: <https://core.telegram.org/bots/api#inputrichblockexpandableblockquotation>.
+-- Codec directions: planned into checked requests.
+-- This value can carry a local upload, so no 'Data.Aeson.ToJSON' instance is generated for it; send it through the checked planner.
+--
+-- Supplied constants: @type@ = @"expandable_blockquote"@.
+data InputRichBlockExpandableBlockQuotation = MkInputRichBlockExpandableBlockQuotation
+  { -- | Content of the block
+    --
+    -- Wire key: @blocks@.
+    blocks :: [InputRichBlock]
+  , -- | Optional. Credit of the block
+    --
+    -- Wire key: @credit@.
+    -- Omitted from an encoded request when it is @Nothing@.
+    credit :: Maybe RichText
+  }
+  deriving stock (Eq, Show)
+
+-- | Initialize a 'InputRichBlockExpandableBlockQuotation' from its required fields.
+--
+-- Every optional field starts absent, every optional true-flag starts
+-- false, and raw additional parameters start empty.
+mkInputRichBlockExpandableBlockQuotation :: [InputRichBlock] -> InputRichBlockExpandableBlockQuotation
+mkInputRichBlockExpandableBlockQuotation arg0 =
+  MkInputRichBlockExpandableBlockQuotation
+    { blocks = arg0
+    , credit = Nothing
+    }
+
+-- | Plan a 'InputRichBlockExpandableBlockQuotation' as part of an outgoing request.
+--
+-- The traversal is checked: it validates every file source against
+-- the capabilities its occurrence permits and allocates one
+-- attachment part per upload, in source field order.
+planInputRichBlockExpandableBlockQuotation :: InputRichBlockExpandableBlockQuotation -> FieldPlanner
+planInputRichBlockExpandableBlockQuotation x =
+  planRecord
+    ( concat
+        [ plannedLiteral "type" (String "expandable_blockquote")
+        , planned "blocks" ((planList planInputRichBlock) x.blocks)
+        , plannedMaybe "credit" x.credit encodeJson
         ]
     )
 

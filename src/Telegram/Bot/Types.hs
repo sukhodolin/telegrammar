@@ -35,6 +35,7 @@ module Telegram.Bot.Types
   , BotCommandScopeChatMember (..)
   , BotCommandScopeDefault (..)
   , BotDescription (..)
+  , BotFullInfo (..)
   , BotName (..)
   , BotShortDescription (..)
   , BotSubscriptionUpdated (..)
@@ -464,6 +465,7 @@ module Telegram.Bot.Types
   , mkBotCommandScopeChatMember
   , mkBotCommandScopeDefault
   , mkBotDescription
+  , mkBotFullInfo
   , mkBotName
   , mkBotShortDescription
   , mkBotSubscriptionUpdated
@@ -864,6 +866,7 @@ import Telegram.Bot.Internal.Group.BotCommandScopeChatAdministrators (BotCommand
 import Telegram.Bot.Internal.Group.BotCommandScopeChatMember (BotCommandScopeChatMember (..), mkBotCommandScopeChatMember)
 import Telegram.Bot.Internal.Group.BotCommandScopeDefault (BotCommandScopeDefault (..), mkBotCommandScopeDefault)
 import Telegram.Bot.Internal.Group.BotDescription (BotDescription (..), mkBotDescription)
+import Telegram.Bot.Internal.Group.BotFullInfo (BotFullInfo (..), mkBotFullInfo)
 import Telegram.Bot.Internal.Group.BotName (BotName (..), mkBotName)
 import Telegram.Bot.Internal.Group.BotShortDescription (BotShortDescription (..), mkBotShortDescription)
 import Telegram.Bot.Internal.Group.BotSubscriptionUpdated (BotSubscriptionUpdated (..), mkBotSubscriptionUpdated)
@@ -1003,14 +1006,13 @@ import Telegram.Bot.Internal.Group.InputPollOptionMedia (InputPollOptionMedia (.
 import Telegram.Bot.Internal.Group.InputProfilePhoto (InputProfilePhoto (..))
 import Telegram.Bot.Internal.Group.InputProfilePhotoAnimated (InputProfilePhotoAnimated (..), mkInputProfilePhotoAnimated)
 import Telegram.Bot.Internal.Group.InputProfilePhotoStatic (InputProfilePhotoStatic (..), mkInputProfilePhotoStatic)
-import Telegram.Bot.Internal.Group.InputRichBlock (InputRichBlock (..), InputRichBlockBlockQuotation (..), InputRichBlockCollage (..), InputRichBlockDetails (..), InputRichBlockList (..), InputRichBlockListItem (..), InputRichBlockSlideshow (..), mkInputRichBlockBlockQuotation, mkInputRichBlockCollage, mkInputRichBlockDetails, mkInputRichBlockList, mkInputRichBlockListItem, mkInputRichBlockSlideshow)
+import Telegram.Bot.Internal.Group.InputRichBlock (InputRichBlock (..), InputRichBlockBlockQuotation (..), InputRichBlockCollage (..), InputRichBlockDetails (..), InputRichBlockExpandableBlockQuotation (..), InputRichBlockList (..), InputRichBlockListItem (..), InputRichBlockSlideshow (..), mkInputRichBlockBlockQuotation, mkInputRichBlockCollage, mkInputRichBlockDetails, mkInputRichBlockExpandableBlockQuotation, mkInputRichBlockList, mkInputRichBlockListItem, mkInputRichBlockSlideshow)
 import Telegram.Bot.Internal.Group.InputRichBlockAnchor (InputRichBlockAnchor (..), mkInputRichBlockAnchor)
 import Telegram.Bot.Internal.Group.InputRichBlockAnimation (InputRichBlockAnimation (..), mkInputRichBlockAnimation)
 import Telegram.Bot.Internal.Group.InputRichBlockAudio (InputRichBlockAudio (..), mkInputRichBlockAudio)
 import Telegram.Bot.Internal.Group.InputRichBlockButtons (InputRichBlockButtons (..), mkInputRichBlockButtons)
 import Telegram.Bot.Internal.Group.InputRichBlockDivider (InputRichBlockDivider (..), mkInputRichBlockDivider)
 import Telegram.Bot.Internal.Group.InputRichBlockDocument (InputRichBlockDocument (..), mkInputRichBlockDocument)
-import Telegram.Bot.Internal.Group.InputRichBlockExpandableBlockQuotation (InputRichBlockExpandableBlockQuotation (..), mkInputRichBlockExpandableBlockQuotation)
 import Telegram.Bot.Internal.Group.InputRichBlockFooter (InputRichBlockFooter (..), mkInputRichBlockFooter)
 import Telegram.Bot.Internal.Group.InputRichBlockMap (InputRichBlockMap (..), mkInputRichBlockMap)
 import Telegram.Bot.Internal.Group.InputRichBlockMathematicalExpression (InputRichBlockMathematicalExpression (..), mkInputRichBlockMathematicalExpression)
@@ -1118,7 +1120,7 @@ import Telegram.Bot.Internal.Group.RevenueWithdrawalState (RevenueWithdrawalStat
 import Telegram.Bot.Internal.Group.RevenueWithdrawalStateFailed (RevenueWithdrawalStateFailed (..), mkRevenueWithdrawalStateFailed)
 import Telegram.Bot.Internal.Group.RevenueWithdrawalStatePending (RevenueWithdrawalStatePending (..), mkRevenueWithdrawalStatePending)
 import Telegram.Bot.Internal.Group.RevenueWithdrawalStateSucceeded (RevenueWithdrawalStateSucceeded (..), mkRevenueWithdrawalStateSucceeded)
-import Telegram.Bot.Internal.Group.RichBlock (RichBlock (..), RichBlockBlockQuotation (..), RichBlockCollage (..), RichBlockDetails (..), RichBlockList (..), RichBlockListItem (..), RichBlockSlideshow (..), mkRichBlockBlockQuotation, mkRichBlockCollage, mkRichBlockDetails, mkRichBlockList, mkRichBlockListItem, mkRichBlockSlideshow)
+import Telegram.Bot.Internal.Group.RichBlock (RichBlock (..), RichBlockBlockQuotation (..), RichBlockCollage (..), RichBlockDetails (..), RichBlockExpandableBlockQuotation (..), RichBlockList (..), RichBlockListItem (..), RichBlockSlideshow (..), mkRichBlockBlockQuotation, mkRichBlockCollage, mkRichBlockDetails, mkRichBlockExpandableBlockQuotation, mkRichBlockList, mkRichBlockListItem, mkRichBlockSlideshow)
 import Telegram.Bot.Internal.Group.RichBlockAnchor (RichBlockAnchor (..), mkRichBlockAnchor)
 import Telegram.Bot.Internal.Group.RichBlockAnimation (RichBlockAnimation (..), mkRichBlockAnimation)
 import Telegram.Bot.Internal.Group.RichBlockAudio (RichBlockAudio (..), mkRichBlockAudio)
@@ -1126,7 +1128,6 @@ import Telegram.Bot.Internal.Group.RichBlockButtons (RichBlockButtons (..), mkRi
 import Telegram.Bot.Internal.Group.RichBlockCaption (RichBlockCaption (..), mkRichBlockCaption)
 import Telegram.Bot.Internal.Group.RichBlockDivider (RichBlockDivider (..), mkRichBlockDivider)
 import Telegram.Bot.Internal.Group.RichBlockDocument (RichBlockDocument (..), mkRichBlockDocument)
-import Telegram.Bot.Internal.Group.RichBlockExpandableBlockQuotation (RichBlockExpandableBlockQuotation (..), mkRichBlockExpandableBlockQuotation)
 import Telegram.Bot.Internal.Group.RichBlockFooter (RichBlockFooter (..), mkRichBlockFooter)
 import Telegram.Bot.Internal.Group.RichBlockMap (RichBlockMap (..), mkRichBlockMap)
 import Telegram.Bot.Internal.Group.RichBlockMathematicalExpression (RichBlockMathematicalExpression (..), mkRichBlockMathematicalExpression)

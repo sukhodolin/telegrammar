@@ -26,7 +26,7 @@ import Telegram.Bot.Internal.Group.User (User)
 import Telegram.Bot.Support (jsonField, jsonObject, jsonOptional, optionalWith, requiredWith)
 
 -- | Represents a result of an inline query that was chosen by the user and sent to their chat partner.
--- Note: It is necessary to enable inline feedback via \@BotFather in order to receive these objects in updates.
+-- Note: It is necessary to enable inline feedback via \@BotFather or using the parameter inline_feedback_share_denominator of the method setMySettings in order to receive these objects in updates.
 --
 -- Source: <https://core.telegram.org/bots/api#choseninlineresult>.
 -- Codec directions: decoded from responses, encoded into requests.
@@ -39,7 +39,7 @@ data ChosenInlineResult = MkChosenInlineResult
     --
     -- Wire key: @from@.
     from :: User
-  , -- | Optional. Sender location, only for bots that require user location
+  , -- | Optional. Sender location, only for bots that enabled user location requests via \@BotFather or using the parameter needs_inline_query_location of the method setMySettings
     --
     -- Wire key: @location@.
     -- Omitted from an encoded request when it is @Nothing@.

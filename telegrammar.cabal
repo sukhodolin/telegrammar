@@ -1,6 +1,6 @@
 cabal-version:   3.0
 name:            telegrammar
-version:         0.2.0.0
+version:         0.3.0.0
 synopsis:        The whole Telegram Bot API as Haskell types, requests, and codecs
 description:
   A record for every Telegram Bot API object, a request record for every
@@ -8,7 +8,7 @@ description:
   that checks them before anything is sent, results are decoded by the
   matching parsers, and the HTTP transport stays yours. The README shows a
   first bot.
-  This release covers Bot API 10.4.
+  This release covers Bot API 10.5.
 
 license:         MIT
 license-file:    LICENSE
@@ -201,6 +201,7 @@ library
     Telegram.Bot.Methods.SetMyDescription
     Telegram.Bot.Methods.SetMyName
     Telegram.Bot.Methods.SetMyProfilePhoto
+    Telegram.Bot.Methods.SetMySettings
     Telegram.Bot.Methods.SetMyShortDescription
     Telegram.Bot.Methods.SetPassportDataErrors
     Telegram.Bot.Methods.SetStickerEmojiList
@@ -257,6 +258,7 @@ library
     Telegram.Bot.Internal.Group.BotCommandScopeChatMember
     Telegram.Bot.Internal.Group.BotCommandScopeDefault
     Telegram.Bot.Internal.Group.BotDescription
+    Telegram.Bot.Internal.Group.BotFullInfo
     Telegram.Bot.Internal.Group.BotName
     Telegram.Bot.Internal.Group.BotShortDescription
     Telegram.Bot.Internal.Group.BotSubscriptionUpdated
@@ -403,7 +405,6 @@ library
     Telegram.Bot.Internal.Group.InputRichBlockButtons
     Telegram.Bot.Internal.Group.InputRichBlockDivider
     Telegram.Bot.Internal.Group.InputRichBlockDocument
-    Telegram.Bot.Internal.Group.InputRichBlockExpandableBlockQuotation
     Telegram.Bot.Internal.Group.InputRichBlockFooter
     Telegram.Bot.Internal.Group.InputRichBlockMap
     Telegram.Bot.Internal.Group.InputRichBlockMathematicalExpression
@@ -519,7 +520,6 @@ library
     Telegram.Bot.Internal.Group.RichBlockCaption
     Telegram.Bot.Internal.Group.RichBlockDivider
     Telegram.Bot.Internal.Group.RichBlockDocument
-    Telegram.Bot.Internal.Group.RichBlockExpandableBlockQuotation
     Telegram.Bot.Internal.Group.RichBlockFooter
     Telegram.Bot.Internal.Group.RichBlockMap
     Telegram.Bot.Internal.Group.RichBlockMathematicalExpression
